@@ -138,6 +138,7 @@ circle.vline,circle.hline,circle.hl{fill:none}
 .ts-new .ts-nh{font-size:12px;color:#c6cde3;margin:6px 0 0}
 .ts small{display:block;color:#c6cde3;margin-top:18px;font-size:13px}
 .ts{overflow:auto;align-items:flex-start}.ts>div{margin:auto;padding:8px 0 24px}
+@media(max-width:360px){h1 .t1{font-size:22px!important}}
 @media(max-width:600px){.ts{padding:14px 12px}.ts .t1{font-size:28px}.ts .t2{font-size:17px;margin-top:6px}.ts-art{width:min(260px,72vw);margin:12px auto}.ts-card{padding:10px 12px;margin-bottom:10px}.ts-hi{font-size:16px}.ts-menu{gap:8px}.ts-menu button{min-width:0;width:100%;font-size:18px}.ts-sub{gap:6px}.ts-sub button{flex:1 1 45%;min-width:0!important;font-size:14px!important;white-space:normal;line-height:1.3;padding:6px 8px}.ts-route{font-size:13px;margin-top:12px}}.ts-route{max-width:560px;margin:18px auto 0;padding:10px 14px;border:1px dashed #6b77a3;border-radius:10px;color:#dfe4f3;font-size:14px;line-height:1.7}.ts-route b{display:block;color:var(--gold);font-family:var(--pix);font-weight:400;font-size:15px;margin-bottom:2px}
 footer p{margin:4px 0}footer .fl1{color:var(--ink)}footer a{color:var(--acc)}
 .reset{border-color:var(--acc);color:var(--acc)}.reset.armed{background:var(--acc);color:#fff}
@@ -186,7 +187,7 @@ button,[data-ch],.vcf{touch-action:manipulation}
  .vhead{gap:8px;align-items:flex-start}.vcube{width:104px}.pad{grid-template-columns:repeat(3,32px);grid-template-rows:repeat(3,32px)}.pad button{width:32px;height:32px}}
 </style></head><body>
 <header><div class="hero-in"><div><div class="topbtns"><button id="homeBtn" class="homeb" aria-label="ホーム画面に戻る">◀ ホームへ戻る</button><button id="setBtn" class="setb" aria-label="設定（音・操作）">⚙ 設定</button></div><h1><span class="t1">テルえもんクエスト外伝</span><span class="t2">〜図面と立体をつなぐ者〜</span></h1><p class="sub">三面図から立体を、立体から三面図を。かくれ線まで読み解き、図面と立体をつなぐ者をめざす冒険。</p></div>
-<div class="win status" aria-label="ステータス"><span class="nm" id="s-name"></span><div class="sbtns"><button id="recBtn">記録</button><button id="help">手引き</button><button id="sndBtn" aria-label="音のオン・オフ" title="音のオン・オフ">♪×</button></div><span class="rk" id="s-rank">見習い製図士</span><span>レベル</span><b id="s-lv">1</b><span>けいけんち</span><b id="s-pts">0</b><span>コンボ</span><b id="s-streak">0</b><div class="expbar"><i id="s-bar"></i></div><small id="s-next">次の称号まで 100</small></div></div></header>
+<div class="win status" aria-label="ステータス"><span class="nm" id="s-name"></span><div class="sbtns"><button id="recBtn">記録</button><button id="help">手引き</button><button id="sndBtn" aria-label="音のオン・オフ" title="音のオン・オフ">♪×</button></div><span class="rk" id="s-rank">見習い製図士</span><span>レベル</span><b id="s-lv">1</b><span>経験値</span><b id="s-pts">0</b><span>コンボ</span><b id="s-streak">0</b><div class="expbar"><i id="s-bar"></i></div><small id="s-next">次の称号まで 100</small></div></div></header>
 <div class="bar"><nav aria-label="ダンジョン"><button data-mode="1">立体当ての森<small>立体当て 2D→3D</small></button><button data-mode="2">ブロックの塔<small>組み立て 2D→3D</small></button><button data-mode="3">かくれ線の迷宮<small>図選び 3D→2D</small></button><button data-mode="4">破線の闘技場<small>実線？破線？バトル</small></button><button data-mode="5">検図の砦<small>AIの図面・モデルを検図</small></button><button data-mode="6">作図の工房<small>自分で描く 3D→2D</small></button></nav>
 <div class="ctl"><div class="seg" role="group" aria-label="難しさ">難しさ <button data-lv="1">★</button><button data-lv="2">★★</button><button data-lv="3">★★★</button></div>
 <div class="seg" id="stagebox" role="group" aria-label="ステージ">ステージ <button data-st="H1">1 奥の段差・溝</button><button data-st="H2">2 裏側・下側も</button><button data-st="H3">3 穴と中心線</button><button data-st="H4">4 斜面</button></div></div></div>
@@ -224,10 +225,10 @@ button,[data-ch],.vcf{touch-action:manipulation}
 <li><b>かくれ線の迷宮（図選び）</b>：立体を見て、矢印の方向から見た図を選びます。図を押して選び、「回答する」で決定します。不正解の選択肢は「かくれ線の省略」「実線で描いてしまう」「別の形」です。</li>
 <li><b>破線の闘技場（実線？破線？）</b>：図の中の朱色の線が「実線・かくれ線・描かない」（ステージ3では「中心線」も）のどれかを選び、「こうげき」ボタンで決定して、破線のモンスターと戦います。正解でモンスターに1ダメージ（HP7）、不正解で自分が1ダメージ（HP4）。キーボードの数字キーで選んでEnterでも答えられます。</li><li><b>検図の砦（AIの図面・モデルを検図）</b>：ロボ製図士が自動で作った成果物を、人の目でチェックします。「図面チェック」では、3Dモデルから描かれた三面図の間違い（線の抜け・余計な線・線の種類の間違い・形のずれ）をタップして見つけ、「検図完了」で提出します。間違いは0〜2か所で、ない場合もあります。「モデルチェック」では、図面から作られた3Dモデルを回して確かめ、図面と合わない図を選んで判定します。</li><li><b>作図の工房（自分で描く）</b>：立体を見て、矢印の方向から見た図を方眼に自分で描きます。方眼の点を順にタップすると線がつながり、同じ点をもう一度タップするか「線を区切る」で終わります。線の種類（実線・かくれ線、ステージ3では中心線と穴の円）を切り替えて描き、「採点する」で正解と比べます。抜けている線・余計な線・種類の違う線が赤で示され、同じお題で描き直して練習することもできます。</li></ul>
 <h3>難しさとステージ</h3><ul><li>★：3×2×2、★★：4×3×2、★★★：4×3×3 のブロック。</li><li>ステージ1 奥の段差・溝：正面図を中心に出題。ステージ2 裏側・下側も：平面図・右側面図も出題。</li><li>ステージ3 穴と中心線：貫通穴（通し穴）と止まり穴が入ります。穴は横から見るとかくれ線、正面から見ると円になり、中心線を描きます。<b>このゲームの止まり穴は平底として描いています</b>（実際のドリル穴は先端が円すい形で、図面では一般に120°の線で描きます）。</li><li>ステージ4 斜面：斜めに削った面が入ります。斜面は、ある図では斜めの線に、別の図では帯（2本の線）に見えます。</li><li>ステージはブロックの塔以外のダンジョンで選べます。</li></ul>
-<h3>けいけんちと称号</h3><ul><li>正解すると難しさに応じたけいけんちが入り、コンボ（連続正解）でボーナスがつきます。「透かす」ヒントを使うと半分になります。50ごとにレベルが上がります。</li><li>称号：見習い製図士 → 図面戦士（100）→ 投影の騎士（300）→ 立体の賢者（700）→ 図面と立体をつなぐ者（1200）。記録はこのブラウザに保存されます。</li></ul>
+<h3>経験値と称号</h3><ul><li>正解すると難しさに応じた経験値が入り、コンボ（連続正解）でボーナスがつきます。「透かす」ヒントを使うと半分になります。50ごとにレベルが上がります。</li><li>称号：見習い製図士 → 図面戦士（100）→ 投影の騎士（300）→ 立体の賢者（700）→ 図面と立体をつなぐ者（1200）。記録はこのブラウザに保存されます。</li></ul>
 <h3>コツ</h3><p>答えたあとは、立体に朱色で「線の正体」の稜線が表示されます。間違えた問題ほど、立体を回して確かめるのが上達の近道です。</p>
 <h3>音</h3><ul><li>最初は音なしです。ゲーム中は上の「♪」ボタン、ホームでは「♪ 音」ボタンで、音をまとめてオン・オフできます。BGMと効果音を別々に切り替えたり音量を変えたりするのは、左上の「⚙ 設定」からです。</li><li>音楽・効果音はすべて、このゲームのためにプログラムで作ったオリジナルです。</li></ul>
-<h3>冒険者と記録</h3><ul><li>ホームで冒険者の名前を入力すると、名前ごとに記録（けいけんち・称号・正解率）が保存されます。共用パソコンでも、自分の名前を選べば自分の記録の続きから遊べます。</li><li>ゲーム画面の左上の「◀ ホームへ戻る」ボタンで、いつでもホームに戻れます。冒険者の切り替えもホームから行います。</li><li>「記録」ボタンで、ダンジョン別・ステージ別・図の向き別・線の種類別の正解率と、<b>苦手な分野</b>（アドバイスと練習先つき）が見られます。</li><li>記録のリセット・名前の変更・冒険者の削除は「冒険の記録」の画面の下にあります。記録はこのブラウザの中だけに保存され、外部には送られません。</li></ul><button id="helpRec">冒険の記録をひらく</button>
+<h3>冒険者と記録</h3><ul><li>ホームで冒険者の名前を入力すると、名前ごとに記録（経験値・称号・正解率）が保存されます。共用パソコンでも、自分の名前を選べば自分の記録の続きから遊べます。</li><li>ゲーム画面の左上の「◀ ホームへ戻る」ボタンで、いつでもホームに戻れます。冒険者の切り替えもホームから行います。</li><li>「記録」ボタンで、ダンジョン別・ステージ別・図の向き別・線の種類別の正解率と、<b>苦手な分野</b>（アドバイスと練習先つき）が見られます。</li><li>記録のリセット・名前の変更・冒険者の削除は「冒険の記録」の画面の下にあります。記録はこのブラウザの中だけに保存され、外部には送られません。</li></ul><button id="helpRec">冒険の記録をひらく</button>
 <h3>このゲームについて</h3><p>このゲームを作った想いと、作者のプロフィールはこちら。</p><button class="tsAbout">作者・このゲームについて</button></div></div>
 <script>{
 // ==CORE==
@@ -508,7 +509,7 @@ function award(base,sfx='ok'){se(sfx);const p0=store.pts,n=base+Math.min(streak,
  upMsg='';if(lvOf(store.pts)>lvOf(p0))upMsg+=`<br><span class="up">レベルが ${lvOf(store.pts)} にあがった！</span>`;
  if(upMsg&&SND.cfg.se)setTimeout(()=>se('lvup'),380);
  if(rankOf(store.pts)!==rankOf(p0))upMsg+=`<br><span class="up">称号「${rankOf(store.pts)}」を手に入れた！</span>`;return n}
-const gain=n=>`${n}のけいけんちを手に入れた！`;
+const gain=n=>`${n}の経験値を手に入れた！`;
 const takeUp=()=>{const m=upMsg;upMsg='';return m};
 function miss(sfx='ng'){se(sfx);streak=0;updStats()}
 function rec(key,ok){const st=store.st;const e=st[key]||(st[key]={n:0,ok:0});e.n++;if(ok)e.ok++}
@@ -647,7 +648,7 @@ function render2(){const b=Q2,n=count(b.u),uv=n?viewsOf2(b.u):null,st={};
  main.innerHTML=`<section class="card sheet"><p class="cap"><span>この三面図になるようにブロックを積もう</span><span>${b.t.X}×${b.t.Y}マス・高さ${b.t.Z}段まで</span></p>${sheetSVG(b.t,{views:b.tv,status:b.done&&uv?st:undefined})}${titleBlock(b.no)}</section>
  <section class="card"><div class="row" style="margin-top:0">${shown?'':`<div class="seg" role="group" aria-label="道具"><button data-tool="add" class="${b.tool==='add'?'on':''}">置く</button><button data-tool="del" class="${b.tool==='del'?'on':''}">消す</button></div><button data-b="clear">全部消す</button>`}${b.reveal?'':`<button data-b="reveal">答えを見る</button>`}</div>
  <div style="margin-top:8px">${viewerHTML('ed',ed2(),b.view)}</div>
- ${b.done?'':`<div class="row ansrow"><button class="pri ansb" data-b="check2"${n?'':' disabled'}>${n?'▶ この形で回答する':'ブロックを積んでから回答してね'}</button></div>`}${fbBox(b,b.reveal&&!b.fb?'▶ これが答えの立体だ。回して確かめよう（この問題はけいけんちなし）。':'▶ 床や面をクリックすると、その外側にブロックを置ける。右クリックか「消す」で消せる（ドラッグは回転）。積み終わったら「この形で回答する」を押そう。')}
+ ${b.done?'':`<div class="row ansrow"><button class="pri ansb" data-b="check2"${n?'':' disabled'}>${n?'▶ この形で回答する':'ブロックを積んでから回答してね'}</button></div>`}${fbBox(b,b.reveal&&!b.fb?'▶ これが答えの立体だ。回して確かめよう（この問題は経験値なし）。':'▶ 床や面をクリックすると、その外側にブロックを置ける。右クリックか「消す」で消せる（ドラッグは回転）。積み終わったら「この形で回答する」を押そう。')}
  ${b.done||b.reveal?nextBtn():''}
  <p class="cap" style="margin-top:14px"><span>${b.done?'あなたが積んだ形':'いま積んでいる形'}の三面図（${n}個）</span></p>${uv?`<div class="sheet cmp">${sheetSVG(b.u,{views:uv,u:28,snap:false})}</div>`:'<p class="cap">まだブロックがありません</p>'}</section>`}
 function check2(){const b=Q2;if(b.done||b.reveal||!count(b.u))return;b.done=true;const uv=viewsOf2(b.u);
@@ -732,7 +733,7 @@ function render4(hit){const r=R4;
  const q=r.q,A=A4();
  main.innerHTML=`<section class="card sheet"><p class="cap"><span>${r.i}ターン目</span><span>${stgLabel()}</span></p>
  ${viewerHTML('iso',iso4(),q.view)}
- <div class="row"><label class="slab" for="al">透かす${q.hint&&!q.answered?'（ヒント使用：けいけんち半分）':''}</label><input type="range" id="al" min="0" max="85" step="1" value="${Math.round(q.alpha*100)}" style="flex:1;min-width:120px"></div></section>
+ <div class="row"><label class="slab" for="al">透かす${q.hint&&!q.answered?'（ヒント使用：経験値半分）':''}</label><input type="range" id="al" min="0" max="85" step="1" value="${Math.round(q.alpha*100)}" style="flex:1;min-width:120px"></div></section>
  <section class="card">${battleHead(hit)}<p class="cap"><span>${VW2[q.vk].name}の<b class="accent">朱色の線</b>は、本来どう描く？</span></p>
  <div class="sheet cmp">${viewSVG(q.v,{items:q.rest,hl:q.tgt,u:44})}</div>
  <div class="ans" style="grid-template-columns:repeat(${A.length},minmax(0,1fr))">${A.map(([k,t],i)=>`<button data-a="${k}" aria-pressed="${q.sel===k}" class="${q.answered?(k===q.want?'okb':(k===q.pick?'ngb':'')):(q.sel===k?'sel':'')}">${t}<span class="kbd">${i+1}</span></button>`).join('')}</div>
@@ -869,7 +870,7 @@ function render6(){const q=Q6,H3=stage==='H3';
  const ans=q.graded&&q.res;
  main.innerHTML=`<section class="card sheet"><p class="cap"><span>矢印の方向から見た<b>${VW2[q.vk].name}</b>を描こう</span><span>${stgLabel()}</span></p>
  ${viewerHTML('w6',iso6(),q.view)}
- <div class="row"><label class="slab" for="al">透かす${q.hint&&!q.graded?'（ヒント使用：けいけんち半分）':''}</label><input type="range" id="al" min="0" max="85" step="1" value="${Math.round(q.alpha*100)}" style="flex:1;min-width:120px"></div>${titleBlock(q.no)}</section>
+ <div class="row"><label class="slab" for="al">透かす${q.hint&&!q.graded?'（ヒント使用：経験値半分）':''}</label><input type="range" id="al" min="0" max="85" step="1" value="${Math.round(q.alpha*100)}" style="flex:1;min-width:120px"></div>${titleBlock(q.no)}</section>
  <section class="card"><p class="cap"><span>${VW2[q.vk].name}を作図${q.practice?'（練習）':''}</span><span>${q.v.W}×${q.v.H}マス</span></p>
  ${q.graded?'':`<div class="tools" role="group" aria-label="線の種類と道具">${tools.map(k=>`<button data-tool6="${k}" class="${q.tool===k?'on':''}">${T6[k]}</button>`).join('')}</div>`}
  <div class="sheet cmp draw-area">${canvas6()}</div>
@@ -1014,7 +1015,7 @@ function renderHome(){const box=$('#tsProf');const names=Object.keys(P.prof).sor
  const others=names.filter(n=>n!==P.cur);
  const chips=others.length?`<div class="ts-others"><span>ほかの冒険者：</span>${others.map(n=>`<button class="chip" data-prof="${esc(n)}">${esc(n)}<small>${rankOf(P.prof[n].pts)}・Lv${lvOf(P.prof[n].pts)}</small></button>`).join('')}</div>`:'';
  if(P.cur){const p=P.prof[P.cur];
-  box.innerHTML=`<div class="ts-card"><div class="ts-hi">おかえりなさい、<b>${esc(P.cur)}</b> さん</div><div class="ts-st">${rankOf(p.pts)}・レベル${lvOf(p.pts)}・けいけんち ${p.pts}</div></div>${chips}
+  box.innerHTML=`<div class="ts-card"><div class="ts-hi">おかえりなさい、<b>${esc(P.cur)}</b> さん</div><div class="ts-st">${rankOf(p.pts)}・レベル${lvOf(p.pts)}・経験値 ${p.pts}</div></div>${chips}
   <details class="ts-new"${homeNewOpen?' open':''}><summary>＋ 新しい冒険者で始める</summary><label for="nameIn">冒険者の名前</label><input id="nameIn" maxlength="12" placeholder="例：テルえもん" autocomplete="off"><p class="ts-nh">名前を入れると、下のボタンが「新しく冒険をはじめる」に変わります。</p></details>`;
   homeLabel()}
  else{box.innerHTML=`<div class="ts-card"><label for="nameIn" class="ts-hi">冒険者の名前を入力してください</label><input id="nameIn" maxlength="12" placeholder="例：テルえもん" autocomplete="off"><div class="ts-st">名前ごとに記録が保存されます（このブラウザの中だけ）。</div></div>${chips}`;
@@ -1036,7 +1037,7 @@ function renderRec(){const el=$('#recBody');if(!P.cur){el.innerHTML='<p>まだ�
  const p=store,tot=Object.keys(DN).reduce((a,m)=>a+((p.st['m'+m]||{}).n||0),0),ok=Object.keys(DN).reduce((a,m)=>a+((p.st['m'+m]||{}).ok||0),0);
  const W=weak();const mis=Object.keys(MIS).filter(k=>p.st[k]).map(k=>`<li>${MIS[k]}：${p.st[k].n}回</li>`).join('');
  el.innerHTML=`<div class="rec-top"><div><div class="rec-name">${esc(P.cur)}</div><div class="rec-rank">${rankOf(p.pts)}</div></div>
-  <div class="rec-nums"><div><b>${lvOf(p.pts)}</b>レベル</div><div><b>${p.pts}</b>けいけんち</div><div><b>${tot}</b>挑戦</div><div><b>${tot?Math.round(ok/tot*100):0}%</b>正解率</div><div><b>${p.best||0}</b>最高コンボ</div></div></div>
+  <div class="rec-nums"><div><b>${lvOf(p.pts)}</b>レベル</div><div><b>${p.pts}</b>経験値</div><div><b>${tot}</b>挑戦</div><div><b>${tot?Math.round(ok/tot*100):0}%</b>正解率</div><div><b>${p.best||0}</b>最高コンボ</div></div></div>
  <h3>苦手な分野</h3>${W.weak.length?W.weak.map((w,i)=>`<div class="weak"><div class="wh"><b>${i+1}. ${CAT[w.k][0]}</b><span>${Math.round(w.p*100)}%（${p.st[w.k].ok}/${w.n}）</span></div><p>${CAT[w.k][1]}</p><button data-go="${CAT[w.k][2]},${CAT[w.k][3]||''}">▶ ${DN[CAT[w.k][2]]}${CAT[w.k][3]?'（'+STG[CAT[w.k][3]]+'）':''}で練習する</button></div>`).join(''):`<p class="hint">${tot<10?'まだ記録が少ないため、苦手な分野はわかりません。いろいろなダンジョンで遊ぶと、ここに表示されます（同じ分野を4回以上挑戦すると判定します）。':'目立った苦手はありません。難しさやステージを上げてみましょう。'}</p>`}
  ${W.strong.length?`<h3>得意な分野</h3><ul class="tips">${W.strong.map(s=>`<li>${CAT[s.k][0]}（${Math.round(s.p*100)}%）</li>`).join('')}</ul>`:''}
  <h3>ダンジョン別の正解率</h3>${bars(['m1','m2','m3','m4','m5','m6'])}
@@ -1048,7 +1049,7 @@ function renderRec(){const el=$('#recBody');if(!P.cur){el.innerHTML='<p>まだ�
  <h3>最近の冒険</h3>${p.hist.length?`<ul class="hist">${p.hist.slice(0,10).map(h=>`<li><span>${fmtD(h.d)}</span><span>${DN[h.m]}・${STG[h.s]?'ステージ'+h.s.slice(1):''}・${'★'.repeat(h.L)}</span><b class="${h.ok?'okc':'ngc'}">${h.ok?'○':'×'}</b></li>`).join('')}</ul>`:'<p class="hint">まだ記録がありません。</p>'}
  <h3>冒険者の設定</h3>
  <div class="rec-set"><label for="renameIn">名前を変える</label><div class="row" style="margin-top:4px"><input id="renameIn" maxlength="12" value="${esc(P.cur)}"><button id="renameBtn">変更する</button></div><p class="hint" id="renameMsg"></p></div>
- <div class="rec-set danger"><b>記録のリセット</b><p>「${esc(P.cur)}」のけいけんち・レベル・称号・正解率をすべて0に戻します。名前は残ります。</p><button id="resetMe" class="reset">この冒険者の記録をリセット</button></div>
+ <div class="rec-set danger"><b>記録のリセット</b><p>「${esc(P.cur)}」の経験値・レベル・称号・正解率をすべて0に戻します。名前は残ります。</p><button id="resetMe" class="reset">この冒険者の記録をリセット</button></div>
  <div class="rec-set danger"><b>冒険者の削除</b><p>「${esc(P.cur)}」を記録ごと削除します。元に戻せません。</p><button id="delMe" class="reset">この冒険者を削除</button></div>
  <p class="hint">記録はこのブラウザの中だけに保存され、外部には送られません。ほかの冒険者への切り替えはホームからできます。</p>`}
 function openRec(){renderRec();$('#recov').classList.add('open');$('#recClose').focus()}
