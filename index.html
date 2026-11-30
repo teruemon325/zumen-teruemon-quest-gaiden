@@ -60,6 +60,13 @@ button.pri{background:var(--navy);color:#fff;border:2px solid var(--navy);font-f
 .kbd{font-size:12px;color:var(--mute);margin-left:6px}
 .vline{stroke:var(--ink);stroke-width:2.8;stroke-linecap:round}
 .hline{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:7 5}
+.cline{stroke:var(--ink);stroke-width:1.1;stroke-dasharray:14 3 2.5 3}
+circle.vline,circle.hline,circle.hl{fill:none}
+.fsl{fill:#93b4d8}.holeo{fill:#1b2b3d;stroke:var(--bs);stroke-width:1}
+.spot{fill:none;stroke:var(--acc);stroke-width:3}.spot.reveal{stroke-dasharray:7 5}.spotn{fill:var(--acc);font-size:15px;font-weight:700;font-family:var(--pix)}
+.missx{stroke:var(--mute);stroke-width:3;stroke-linecap:round;fill:none}
+.robo-sheet svg{cursor:crosshair}
+.robo-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}.robo{width:64px;flex:none}.rb-h{fill:light-dark(#dfe6ee,#2c3744);stroke:var(--ink);stroke-width:3}.rb-e{fill:var(--navy);stroke:var(--ink);stroke-width:2}.rb-m{fill:var(--acc)}.rb-l{stroke:var(--ink);stroke-width:3}.rb-a{fill:var(--gold);stroke:var(--ink);stroke-width:2}
 .gridl{stroke:var(--grid);stroke-width:1}
 .hl{stroke:var(--acc);stroke-width:6;stroke-linecap:round;animation:pulse 1.3s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.3}}@media(prefers-reduced-motion:reduce){.hl{animation:none}}
@@ -98,7 +105,7 @@ button.pri{background:var(--navy);color:#fff;border:2px solid var(--navy);font-f
 .mname{font-family:var(--pix);font-size:18px}.hp{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:2px}
 .hpbar{flex:1;height:10px;border:1px solid var(--ink);border-radius:2px;overflow:hidden;max-width:180px}.hpbar i{display:block;height:100%;background:var(--acc)}
 .hearts{font-family:var(--pix);color:var(--acc);font-size:18px;letter-spacing:2px}
-.ghost{fill:light-dark(#eef3ff,#26304f);stroke:var(--ink);stroke-width:3.2;stroke-dasharray:7 5;stroke-linejoin:round}.ghost.dark{fill:light-dark(#d9d3f2,#3a2f5c)}.eye{fill:var(--ink)}
+.ghost{fill:light-dark(#eef3ff,#26304f);stroke:var(--ink);stroke-width:3.2;stroke-dasharray:7 5;stroke-linejoin:round}.ghost.dark{fill:light-dark(#d9d3f2,#3a2f5c)}.ghost.hole{fill:light-dark(#fde6d6,#4a2e22)}.ghost.slope{fill:light-dark(#ddf2e2,#1f3a2a)}.eye{fill:var(--ink)}
 .ts{position:fixed;inset:0;z-index:20;background:var(--navy);color:#fff;display:none;align-items:center;justify-content:center;padding:20px;text-align:center}
 .ts.open{display:flex}.ts h2{font-family:var(--pix);font-weight:400;margin:0;line-height:1.15}
 .ts .t1{display:block;font-size:clamp(30px,7vw,60px);letter-spacing:.05em}.ts .t2{display:block;color:var(--gold);font-size:clamp(18px,3.4vw,30px);margin-top:10px}
@@ -119,7 +126,7 @@ button,[data-ch],.vcf{touch-action:manipulation}
 .viewer,.cv{-webkit-touch-callout:none}
 .ch .viewer{touch-action:pan-y}
 @media(hover:none){.kbd{display:none}}
-@media(max-width:1000px){nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}nav button{white-space:normal;line-height:1.3;padding:6px 8px;font-size:15px}nav small{display:block;margin:2px 0 0;font-size:11px}}
+@media(max-width:1000px){nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}nav button{white-space:normal;line-height:1.3;padding:6px 8px;font-size:15px}nav small{display:block;margin:2px 0 0;font-size:11px}}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.ans button{font-size:15px}.viewer>.vw-main svg{max-height:310px}.card3d svg{max-height:150px}}
 @media(max-width:600px){.hero-in{padding:14px 14px 12px;gap:10px}.sub{display:none}
  .status{margin-left:0;width:100%;min-width:0;grid-template-columns:auto auto auto auto auto auto;gap:2px 8px;font-size:13px;padding:8px 12px;align-items:center}
@@ -130,13 +137,15 @@ button,[data-ch],.vcf{touch-action:manipulation}
  main{padding:0 10px 16px;gap:12px}.card{padding:12px}.bar{padding:4px 10px}
  .ch-grid{gap:8px}.ch .tag{font-size:16px}.fb{font-size:15px;padding:10px 12px}
  .vcube{width:76px}.cv{width:70px}.home{font-size:11px;min-height:30px;padding:0 6px}
+ .viewer>.rot-hint{top:8px;bottom:auto}
+ .viewer .vcube{position:static;width:auto;flex-direction:row;justify-content:center;align-items:center;gap:14px;margin-top:4px}
  .vhead{gap:8px;align-items:flex-start}.vcube{width:104px}.pad{grid-template-columns:repeat(3,32px);grid-template-rows:repeat(3,32px)}.pad button{width:32px;height:32px}}
 </style></head><body>
 <header><div class="hero-in"><div><h1><span class="t1">テルえもんクエスト外伝</span><span class="t2">〜図面と立体をつなぐ者〜</span></h1><p class="sub">三面図から立体を、立体から三面図を。かくれ線まで読み解き、図面と立体をつなぐ者をめざす冒険。</p></div>
 <div class="win status" aria-label="ステータス"><span class="rk" id="s-rank">見習い製図士</span><span>レベル</span><b id="s-lv">1</b><span>けいけんち</span><b id="s-pts">0</b><span>コンボ</span><b id="s-streak">0</b><div class="expbar"><i id="s-bar"></i></div><small id="s-next">次の称号まで 100</small><button id="help">冒険の手引き</button></div></div></header>
-<div class="bar"><nav aria-label="ダンジョン"><button data-mode="1">立体当ての森<small>立体当て 2D→3D</small></button><button data-mode="2">ブロックの塔<small>組み立て 2D→3D</small></button><button data-mode="3">かくれ線の迷宮<small>図選び 3D→2D</small></button><button data-mode="4">破線の闘技場<small>実線？破線？バトル</small></button></nav>
+<div class="bar"><nav aria-label="ダンジョン"><button data-mode="1">立体当ての森<small>立体当て 2D→3D</small></button><button data-mode="2">ブロックの塔<small>組み立て 2D→3D</small></button><button data-mode="3">かくれ線の迷宮<small>図選び 3D→2D</small></button><button data-mode="4">破線の闘技場<small>実線？破線？バトル</small></button><button data-mode="5">検図の砦<small>AIの図面・モデルを検図</small></button></nav>
 <div class="ctl"><div class="seg" role="group" aria-label="難しさ">難しさ <button data-lv="1">★</button><button data-lv="2">★★</button><button data-lv="3">★★★</button></div>
-<div class="seg" id="stagebox" role="group" aria-label="ステージ">ステージ <button data-st="H1">H1 奥の段差・溝</button><button data-st="H2">H2 裏側・下側も</button></div></div></div>
+<div class="seg" id="stagebox" role="group" aria-label="ステージ">ステージ <button data-st="H1">1 奥の段差・溝</button><button data-st="H2">2 裏側・下側も</button><button data-st="H3">3 穴と中心線</button><button data-st="H4">4 斜面</button></div></div></div>
 <main id="main"></main>
 <footer>テルえもんクエスト外伝 〜図面と立体をつなぐ者〜　学習用の試作版です。線の種類は JIS B 0001（機械製図）の考え方を、学習用に簡略化して表しています。問題はブロックの組み合わせから自動で作っています。</footer>
 <div class="ts open" id="ts" role="dialog" aria-modal="true" aria-labelledby="tst"><div><h2 id="tst"><span class="t1">テルえもんクエスト外伝</span><span class="t2">〜図面と立体をつなぐ者〜</span></h2>
@@ -144,14 +153,14 @@ button,[data-ch],.vcf{touch-action:manipulation}
 <div class="ts-menu"><button id="startBtn">▶ ぼうけんをはじめる</button><button id="tsHelp">冒険の手引き</button></div><small>Enterキーでもはじまります</small></div></div>
 <div class="overlay" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="manual"><div class="mhead"><h2 id="mt">冒険の手引き</h2><button id="close">閉じる</button></div>
 <p>図面（2D）と立体（3D）を行き来する力と、かくれ線を読み書きする力を鍛える冒険です。4つのダンジョンで経験を積み、最後の称号「図面と立体をつなぐ者」をめざしましょう。</p>
-<h3>図面の決まりごと</h3><ul><li><b>第三角法</b>：正面図の上に平面図（上から見た図）、右に右側面図（右から見た図）を置きます。</li><li><b>太い実線</b>：その方向から見えている稜線（外形線）。</li><li><b>細い破線</b>：手前の形に隠れて見えない稜線（かくれ線）。</li><li>実線とかくれ線が重なる場所は、実線を優先します。</li><li>面が平らにつながる所には線を描きません。</li></ul>
+<h3>図面の決まりごと</h3><ul><li><b>第三角法</b>：正面図の上に平面図（上から見た図）、右に右側面図（右から見た図）を置きます。</li><li><b>太い実線</b>：その方向から見えている稜線（外形線）。</li><li><b>細い破線</b>：手前の形に隠れて見えない稜線（かくれ線）。</li><li><b>細い一点鎖線</b>：穴の中心を示す線（中心線）。穴の円には十字に、横から見た穴には軸に沿って描きます。</li><li>線が重なる場所は、実線 → かくれ線 → 中心線 の順に優先します。</li><li>面が平らにつながる所には線を描きません。</li></ul>
 <h3>遊べる機器</h3><ul><li>パソコン・スマホ・タブレットのどれでも遊べます。画面の大きさに合わせて配置が変わります。</li><li>スマホ・タブレットでは、立体を<b>横になぞると回転</b>し、縦になぞると画面がスクロールします。上下左右の角度は、向きキューブの下の十字ボタン（▲▼◀▶）や、キューブの面のタップ（キューブを指でなぞってもOK）で変えられます。</li><li>立体当ての森では、立体に触れても回答にはなりません。回して確かめてから、立体の下の「A を選ぶ」〜「D を選ぶ」ボタンで答えます。</li><li>ブロックの塔でブロックを消すときは、「消す」ボタンに切り替えてからタップします。</li></ul>
 <h3>立体の回し方と向きの確認</h3><ul><li>立体の上でドラッグすると自由に回転します（キーボードの矢印キーでも回せます）。</li><li>右上の<b>向きキューブ</b>の面（正面・上・右・背面など）をクリックすると、その方向から見た向きにそろいます。</li><li>キューブの下の<b>十字ボタン</b>（▲▼◀▶）を押すと、その方向へ回り込んで見られます。左右は45°ずつ、上下は30°ずつ動きます。真ん中の「等角」で最初の斜めの向きに戻ります。</li><li>三面図の図名（平面図・正面図・右側面図）をクリックすると、立体がその図と同じ向きに回ります。</li><li>立体の下の台にある朱色の線と「正面」の文字が、立体の正面側です。</li><li>立体の下に「いま見ている方向」が表示されます。</li></ul>
-<h3>4つのダンジョン</h3><ul><li><b>立体当ての森（立体当て）</b>：三面図に合う立体を4つから選びます。立体をドラッグすると4つまとめて回ります。間違えると、選んだ立体の三面図が出て、どの図が違うかがわかります。</li>
+<h3>5つのダンジョン</h3><ul><li><b>立体当ての森（立体当て）</b>：三面図に合う立体を4つから選びます。立体をドラッグすると4つまとめて回ります。間違えると、選んだ立体の三面図が出て、どの図が違うかがわかります。</li>
 <li><b>ブロックの塔（組み立て）</b>：三面図と同じになるようにブロックを積みます。床や面をクリックで置き（ドラッグは回転）、「消す」に切り替えるか右クリックで消します。三面図がそろえばクリアです。問題と違う形でも三面図が同じなら正解（別解）になります。</li>
 <li><b>かくれ線の迷宮（図選び）</b>：立体を見て、矢印の方向から見た図を選びます。不正解の選択肢は「かくれ線の省略」「実線で描いてしまう」「別の形」です。</li>
-<li><b>破線の闘技場（実線？破線？）</b>：図の中の朱色の線が「実線・かくれ線・描かない」のどれかを答えて、破線のモンスターと戦います。正解でモンスターに1ダメージ（HP7）、不正解で自分が1ダメージ（HP4）。キーボードの 1・2・3 でも答えられます。</li></ul>
-<h3>難しさとステージ</h3><ul><li>★：3×2×2、★★：4×3×2、★★★：4×3×3 のブロック。</li><li>H1：正面図だけを出題（奥の段差・溝）。H2：平面図・右側面図も出題（裏側や下側の切欠き）。</li></ul>
+<li><b>破線の闘技場（実線？破線？）</b>：図の中の朱色の線が「実線・かくれ線・描かない」のどれかを答えて、破線のモンスターと戦います。正解でモンスターに1ダメージ（HP7）、不正解で自分が1ダメージ（HP4）。キーボードの 1・2・3 でも答えられます。</li><li><b>検図の砦（AIの図面・モデルを検図）</b>：ロボ製図士が自動で作った成果物を、人の目でチェックします。「図面チェック」では、3Dモデルから描かれた三面図の間違い（線の抜け・余計な線・線の種類の間違い・形のずれ）をタップして見つけ、「検図完了」で提出します。間違いは0〜2か所で、ない場合もあります。「モデルチェック」では、図面から作られた3Dモデルを回して確かめ、図面と合わない図を選んで判定します。</li></ul>
+<h3>難しさとステージ</h3><ul><li>★：3×2×2、★★：4×3×2、★★★：4×3×3 のブロック。</li><li>ステージ1 奥の段差・溝：正面図を中心に出題。ステージ2 裏側・下側も：平面図・右側面図も出題。</li><li>ステージ3 穴と中心線：通し穴・止まり穴が入ります。穴は横から見るとかくれ線、正面から見ると円になり、中心線を描きます。</li><li>ステージ4 斜面：斜めに削った面が入ります。斜面は、ある図では斜めの線に、別の図では帯（2本の線）に見えます。</li><li>ステージはブロックの塔以外のダンジョンで選べます。</li></ul>
 <h3>けいけんちと称号</h3><ul><li>正解すると難しさに応じたけいけんちが入り、コンボ（連続正解）でボーナスがつきます。「透かす」ヒントを使うと半分になります。50ごとにレベルが上がります。</li><li>称号：見習い製図士 → 図面戦士（100）→ 投影の騎士（300）→ 立体の賢者（700）→ 図面と立体をつなぐ者（1200）。記録はこのブラウザに保存されます。</li></ul>
 <h3>コツ</h3><p>答えたあとは、立体に朱色で「線の正体」の稜線が表示されます。間違えた問題ほど、立体を回して確かめるのが上達の近道です。</p></div></div>
 <script>{
@@ -230,6 +239,186 @@ function mkT(X,Y,Z,rot,flip){let A=X,B=Y;for(let r=0;r<rot;r++)[A,B]=[B,A];
  const inv=c=>ip([c[0]+.5,c[1]+.5,c[2]+.5]).map(v=>Math.floor(v));
  return {dims:[A,B,Z],pt,cell,inv}}
 // ==/CORE==
+// ==CORE2==
+// General drawing engine: cubes + wedge (slope) cells + cylindrical holes.
+// Cell codes: 0 empty, 1 cube, 2..13 wedge = 2 + a*4 + sp*2 + sq
+//   a: prism axis; (p,q) = OTH[a] (sorted other axes); (sp,sq): corner that is cut away.
+const OTH=[[1,2],[0,2],[0,1]];
+const HR=0.3; // hole radius (cell units)
+const codeAt=(s,x,y,z)=>(x>=0&&y>=0&&z>=0&&x<s.X&&y<s.Y&&z<s.Z)?s.c[idx(s,x,y,z)]:0;
+const wpar=code=>{const k=code-2;return {a:Math.floor(k/4),sp:(k>>1)&1,sq:k&1}};
+const wcode=(a,sp,sq)=>2+a*4+sp*2+sq;
+// quarter bits of a face (u,v)=OTH[d]: 1 bottom(v low) 2 right(u high) 4 top(v high) 8 left(u low)
+function maskOf(code,d,sg){
+ if(!code)return 0;if(code===1)return 15;
+ const w=wpar(code);
+ if(d===w.a){return ((w.sp===0)?2:8)|((w.sq===0)?4:1)}
+ const [p,q]=OTH[w.a];const hi=sg>0?1:0;
+ if(d===p)return hi===1-w.sp?15:0;
+ if(d===q)return hi===1-w.sq?15:0;
+ return 0}
+const AXV=[[1,0,0],[0,1,0],[0,0,1]];
+function clone2(s){return {X:s.X,Y:s.Y,Z:s.Z,c:s.c.slice(),holes:(s.holes||[]).map(h=>({...h}))}}
+function cellsAll(s){const r=[];for(let z=0;z<s.Z;z++)for(let y=0;y<s.Y;y++)for(let x=0;x<s.X;x++){const c=s.c[idx(s,x,y,z)];if(c)r.push([x,y,z,c])}return r}
+const FCLS=(d,sg)=>d===2?(sg>0?'ft':'fd'):d===1?(sg>0?'fbk':'ff'):(sg>0?'fr':'fl');
+function buildMesh(s){
+ const faces=[];let ok=true;
+ for(const [x,y,z,code] of cellsAll(s)){
+  const P=[x,y,z];
+  for(let d=0;d<3;d++)for(const sg of [-1,1]){
+   const m=maskOf(code,d,sg);if(!m)continue;
+   const nb=[...P];nb[d]+=sg;const nm=maskOf(codeAt(s,nb[0],nb[1],nb[2]),d,-sg);
+   if(nm){if(nm===m)continue;if(nm&m){ok=false}}
+   const [u,v]=OTH[d],pl=P[d]+(sg>0?1:0);
+   const pt=(uu,vv)=>{const r=[0,0,0];r[d]=pl;r[u]=P[u]+uu;r[v]=P[v]+vv;return r};
+   let pts;
+   if(m===15)pts=[pt(0,0),pt(1,0),pt(1,1),pt(0,1)];
+   else{const w=wpar(code),fu=1-w.sp,fv=1-w.sq;pts=[pt(fu,1-fv),pt(fu,fv),pt(1-fu,fv)]}
+   const n=[0,0,0];n[d]=sg;
+   faces.push({pts,n,cell:P,cls:FCLS(d,sg),d,sg,nb})}
+  if(code>1){const w=wpar(code),[p,q]=OTH[w.a];
+   const pt=(t,pp,qq)=>{const r=[...P];r[w.a]+=t;r[p]+=pp;r[q]+=qq;return r};
+   const A=[1-w.sp,w.sq],B=[w.sp,1-w.sq];
+   const n=[0,0,0];n[p]=(w.sp?1:-1)/Math.SQRT2;n[q]=(w.sq?1:-1)/Math.SQRT2;
+   faces.push({pts:[pt(0,A[0],A[1]),pt(1,A[0],A[1]),pt(1,B[0],B[1]),pt(0,B[0],B[1])],n,cell:P,cls:'fsl',d:-1,sg:0,nb:null})}
+ }
+ for(const h of s.holes||[]){const [p,q]=OTH[h.ax];
+  for(const end of [0,1]){if(!(end?h.open1:h.open0))continue;const k=end?h.k1:h.k0,sg=end?1:-1;
+   const f=faces.find(f=>f.d===h.ax&&f.sg===sg&&f.cell[h.ax]===k&&f.cell[p]===h.p&&f.cell[q]===h.q);
+   if(f){(f.holes=f.holes||[]).push(h)}else ok=false}}
+ return {faces,ok}}
+// connectivity through shared face area
+function connected2(s){const cs=cellsAll(s);if(!cs.length)return false;const key=c=>c[0]+','+c[1]+','+c[2];
+ const seen=new Set([key(cs[0])]),st=[cs[0]];
+ while(st.length){const [x,y,z,code]=st.pop();
+  for(let d=0;d<3;d++)for(const sg of [-1,1]){const nb=[x,y,z];nb[d]+=sg;const nc=codeAt(s,nb[0],nb[1],nb[2]);if(!nc)continue;
+   const k=key(nb);if(seen.has(k))continue;const m=maskOf(code,d,sg),nm=maskOf(nc,d,-sg);
+   if(m&&nm&&m===nm){seen.add(k);st.push([...nb,nc])}}}
+ return seen.size===cs.length}
+function holeOk(s,h){const [p,q]=OTH[h.ax];const at=k=>{const r=[0,0,0];r[h.ax]=k;r[p]=h.p;r[q]=h.q;return codeAt(s,r[0],r[1],r[2])};
+ for(let k=h.k0;k<=h.k1;k++)if(at(k)!==1)return false;
+ if(h.open0!==(at(h.k0-1)===0))return false;
+ if(h.open1!==(at(h.k1+1)===0))return false;
+ return h.open0||h.open1}
+function valid2(s){if(!cellsAll(s).length||!spansBox(s)||!connected2(s))return false;
+ const used=new Set();
+ for(const h of s.holes||[]){if(!holeOk(s,h))return false;const [p,q]=OTH[h.ax];for(let k=h.k0;k<=h.k1;k++){const r=[0,0,0];r[h.ax]=k;r[p]=h.p;r[q]=h.q;const kk=r.join();if(used.has(kk))return false;used.add(kk)}}
+ return buildMesh(s).ok}
+// ---- views ----
+const VW2={front:{dv:[0,1,0],h:0,v:2,d:1,ds:1,name:'正面図',from:'正面'},top:{dv:[0,0,-1],h:0,v:1,d:2,ds:-1,name:'平面図',from:'上'},right:{dv:[-1,0,0],h:1,v:2,d:0,ds:-1,name:'右側面図',from:'右'}};
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+function inPoly3(q,pts,n){const ax=Math.abs(n[0])>=Math.abs(n[1])&&Math.abs(n[0])>=Math.abs(n[2])?0:Math.abs(n[1])>=Math.abs(n[2])?1:2;
+ const [i,j]=OTH[ax];const E=1e-7;let pos=false,neg=false;
+ for(let k=0;k<pts.length;k++){const a=pts[k],b=pts[(k+1)%pts.length];
+  const cr=(b[i]-a[i])*(q[j]-a[j])-(b[j]-a[j])*(q[i]-a[i]);if(cr>E)pos=true;else if(cr<-E)neg=true;if(pos&&neg)return false}
+ return true}
+function occluded(mesh,V,p){const vdir=[-V.dv[0],-V.dv[1],-V.dv[2]];
+ for(const f of mesh.faces){const den=dot(f.n,vdir);if(Math.abs(den)<1e-9)continue;
+  const sP=dot(f.n,sub(f.pts[0],p))/den;if(sP<=1e-7)continue;
+  const q=[p[0]+vdir[0]*sP,p[1]+vdir[1]*sP,p[2]+vdir[2]*sP];if(inPoly3(q,f.pts,f.n))return true}
+ return false}
+const p2=(V,p)=>[p[V.h],p[V.v]];
+function lineKey(a,b){let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy);dx/=l;dy/=l;
+ if(dx<-1e-9||(Math.abs(dx)<1e-9&&dy<0)){dx=-dx;dy=-dy}
+ const o=a[0]*dy-a[1]*dx;const r=x=>Math.round(x*1e4)/1e4+0;
+ return {key:r(dx)+','+r(dy)+','+r(o),dx,dy,t:pt=>pt[0]*dx+pt[1]*dy,at:t=>[dx*t+o*dy,dy*t-o*dx]}}
+function featureEdges(mesh){const E=new Map();const r=x=>Math.round(x*1000)/1000;const kp=p=>p.map(r).join(',');
+ for(const f of mesh.faces)for(let k=0;k<f.pts.length;k++){const a=f.pts[k],b=f.pts[(k+1)%f.pts.length];
+  const ka=kp(a),kb=kp(b),key=ka<kb?ka+'|'+kb:kb+'|'+ka;let e=E.get(key);if(!e){e={a:ka<kb?a:b,b:ka<kb?b:a,ns:[]};E.set(key,e)}e.ns.push(f.n)}
+ const out=[];for(const e of E.values()){const n0=e.ns[0];if(e.ns.some(n=>Math.abs(n[0]-n0[0])+Math.abs(n[1]-n0[1])+Math.abs(n[2]-n0[2])>1e-6))out.push(e)}
+ return out}
+function holeGeom(h){const [p,q]=OTH[h.ax];const c=[0,0,0];c[p]=h.p+.5;c[q]=h.q+.5;const a0=[...c],a1=[...c];a0[h.ax]=h.k0;a1[h.ax]=h.k1+1;return {p,q,a0,a1}}
+function circle3(cen,ax,r,n=24){const [p,q]=OTH[ax];const pts=[];for(let i=0;i<n;i++){const t=i/n*Math.PI*2,pt=[...cen];pt[p]+=r*Math.cos(t);pt[q]+=r*Math.sin(t);pts.push(pt)}return pts}
+function computeView(s,mesh,edges,vk){
+ const V=VW2[vk],D=[s.X,s.Y,s.Z],raw=[],circles=[];
+ const addRaw=(a3,b3,type)=>{const a=p2(V,a3),b=p2(V,b3);if(Math.hypot(b[0]-a[0],b[1]-a[1])<1e-9)return;const L=lineKey(a,b);let t0=L.t(a),t1=L.t(b),A=a3,B=b3;if(t0>t1){[t0,t1]=[t1,t0];[A,B]=[B,A]}raw.push({L,key:L.key,t0,t1,type,a3:A,b3:B})};
+ for(const e of edges){const a=p2(V,e.a),b=p2(V,e.b);if(Math.hypot(b[0]-a[0],b[1]-a[1])<1e-9)continue;
+  const vis=t=>!occluded(mesh,V,lerp(e.a,e.b,t));
+  const ts=[0.002,0.25,0.5,0.75,0.998],vs=ts.map(vis);const cuts=[0];
+  for(let i=0;i<ts.length-1;i++)if(vs[i]!==vs[i+1]){let lo=ts[i],hi=ts[i+1];for(let k=0;k<22;k++){const m=(lo+hi)/2;if(vis(m)===vs[i])lo=m;else hi=m}cuts.push((lo+hi)/2)}
+  cuts.push(1);let ci=0;
+  for(let i=0;i<cuts.length-1;i++){const t0=cuts[i],t1=cuts[i+1];const vv=vis((t0+t1)/2);addRaw(lerp(e.a,e.b,t0),lerp(e.a,e.b,t1),vv?'vis':'hid')}}
+ for(const h of s.holes||[]){const g=holeGeom(h);
+  if(h.ax===V.d){const nearHigh=V.ds<0;const nearOpen=nearHigh?h.open1:h.open0;const ce=nearHigh?g.a1:g.a0;
+   let type='hid';if(nearOpen){const pp=[...ce];type=occluded(mesh,V,pp)?'hid':'vis'}
+   const c2=p2(V,ce);circles.push({c:c2,r:HR,type,src:circle3(ce,h.ax,HR)});
+   const ext=HR+0.2;for(const dd of [[1,0],[0,1]]){const a=[c2[0]-dd[0]*ext,c2[1]-dd[1]*ext],b=[c2[0]+dd[0]*ext,c2[1]+dd[1]*ext];
+    const a3=[...ce],b3=[...ce];const ax3=dd[0]?V.h:V.v;a3[ax3]-=ext;b3[ax3]+=ext;addRaw(a3,b3,'ctr')}}
+  else{const o=[0,1,2].find(k=>k!==h.ax&&k!==V.d);
+   for(const sgn of [-1,1]){const a3=[...g.a0],b3=[...g.a1];a3[o]+=sgn*HR;b3[o]+=sgn*HR;addRaw(a3,b3,'hid')}
+   for(const end of [0,1]){if(end?h.open1:h.open0)continue;const c=end?g.a1:g.a0;const a3=[...c],b3=[...c];a3[o]-=HR;b3[o]+=HR;addRaw(a3,b3,'hid')}
+   const a3=[...g.a0],b3=[...g.a1];a3[h.ax]-=0.25;b3[h.ax]+=0.25;addRaw(a3,b3,'ctr')}}
+ // merge per line with priority vis > hid > ctr
+ const byKey=new Map();for(const r of raw){let g=byKey.get(r.key);if(!g){g={L:r.L,vis:[],hid:[],ctr:[]};byKey.set(r.key,g)}g[r.type].push([r.t0,r.t1])}
+ const union=iv=>{iv=iv.slice().sort((a,b)=>a[0]-b[0]);const out=[];for(const x of iv){const l=out[out.length-1];if(l&&x[0]<=l[1]+1e-6)l[1]=Math.max(l[1],x[1]);else out.push([...x])}return out};
+ const minus=(iv,cut)=>{let res=iv;for(const c of cut){const nx=[];for(const x of res){if(c[1]<=x[0]+1e-6||c[0]>=x[1]-1e-6){nx.push(x);continue}if(c[0]>x[0]+1e-6)nx.push([x[0],c[0]]);if(c[1]<x[1]-1e-6)nx.push([c[1],x[1]])}res=nx}return res};
+ const items=[];
+ for(const [key,g] of byKey){const vis=union(g.vis),hid=minus(union(g.hid),vis),ctr=minus(minus(union(g.ctr),vis),hid);
+  for(const [type,iv] of [['vis',vis],['hid',hid],['ctr',ctr]])for(const [t0,t1] of iv){if(t1-t0<1e-4)continue;items.push({k:'L',t:type,key,t0,t1,a:g.L.at(t0),b:g.L.at(t1)})}}
+ for(const c of circles)items.push({k:'C',t:c.type,c:c.c,r:c.r,src:c.src});
+ return {W:D[V.h],H:D[V.v],items,raw,sig:sigItems(items)}}
+const rnd3=x=>(Math.round(x*1000)/1000+0).toFixed(3);
+function itemSig(it){if(it.k==='C')return 'C'+it.t+rnd3(it.c[0])+','+rnd3(it.c[1])+','+rnd3(it.r);
+ let a=it.a,b=it.b;if(a[0]>b[0]+1e-9||(Math.abs(a[0]-b[0])<1e-9&&a[1]>b[1]))[a,b]=[b,a];return 'L'+it.t+rnd3(a[0])+','+rnd3(a[1])+'-'+rnd3(b[0])+','+rnd3(b[1])}
+function sigItems(items){return items.map(itemSig).sort().join('|')}
+function viewsOf2(s){const mesh=buildMesh(s),E=featureEdges(mesh),r={};for(const k in VW2)r[k]=computeView(s,mesh,E,k);return r}
+// 3D source pieces for a 2D item (for highlighting the "true identity" of a line)
+function srcOf(view,it){if(it.k==='C')return [{poly:it.src,hid:it.t==='hid'}];
+ return view.raw.filter(r=>r.key===it.key&&r.type===it.t&&r.t1>it.t0+1e-6&&r.t0<it.t1-1e-6).map(r=>{const s0=Math.max(r.t0,it.t0),s1=Math.min(r.t1,it.t1);const f=t=>(t-r.t0)/(r.t1-r.t0||1);return {poly:[lerp(r.a3,r.b3,f(s0)),lerp(r.a3,r.b3,f(s1))],hid:r.type==='hid',ctr:r.type==='ctr'}})}
+// ---- shape generation ----
+function addHoles(s,n){for(let tries=0;tries<60&&n>0;tries++){
+ const ax=rnd(3),[p,q]=OTH[ax],D=[s.X,s.Y,s.Z];const pp=rnd(D[p]),qq=rnd(D[q]);
+ const at=k=>{const r=[0,0,0];r[ax]=k;r[p]=pp;r[q]=qq;return codeAt(s,r[0],r[1],r[2])};
+ const runs=[];let k=0;while(k<D[ax]){if(at(k)===1){let e=k;while(e+1<D[ax]&&at(e+1)===1)e++;runs.push([k,e]);k=e+1}else k++}
+ if(!runs.length)continue;const [k0,k1]=pick(runs);
+ const o0=at(k0-1)===0,o1=at(k1+1)===0;if(!o0&&!o1)continue;
+ let h;const len=k1-k0+1;
+ if(o0&&o1&&(len===1||Math.random()<0.55))h={ax,p:pp,q:qq,k0,k1,open0:true,open1:true};
+ else if(len>=2){const dep=1+rnd(len-1);h=o1&&(!o0||Math.random()<0.5)?{ax,p:pp,q:qq,k0:k1-dep+1,k1,open0:false,open1:true}:{ax,p:pp,q:qq,k0,k1:k0+dep-1,open0:true,open1:false}}
+ else continue;
+ const t=clone2(s);t.holes.push(h);if(valid2(t)){s.holes.push(h);n--}}
+ return s}
+function slopeRuns(s){const out=[];
+ for(let a=0;a<3;a++){const [p,q]=OTH[a];for(const sp of [0,1])for(const sq of [0,1]){
+  const D=[s.X,s.Y,s.Z];const cand=new Set();
+  for(const [x,y,z,c] of cellsAll(s)){if(c!==1)continue;const P=[x,y,z];
+   const np=[...P];np[p]+=sp?1:-1;const nq=[...P];nq[q]+=sq?1:-1;
+   if(codeAt(s,...np)===0&&codeAt(s,...nq)===0)cand.add(P.join())}
+  const seen=new Set();
+  for(const k of cand){if(seen.has(k))continue;const P=k.split(',').map(Number);
+   let st=[...P];while(true){const t=[...st];t[a]--;if(cand.has(t.join()))st=t;else break}
+   const run=[];let cur=[...st];while(cand.has(cur.join())){run.push([...cur]);seen.add(cur.join());cur[a]++}
+   out.push({a,sp,sq,cells:run})}}}
+ return out}
+function addSlopes(s,n){for(let tries=0;tries<40&&n>0;tries++){const runs=slopeRuns(s).filter(r=>!s.holes.some(h=>r.cells.some(c=>holeHas(h,c))));if(!runs.length)break;
+ const hz=runs.filter(r=>r.a!==2);const r=(hz.length&&Math.random()<0.85)?pick(hz):pick(runs);const t=clone2(s);for(const c of r.cells)t.c[idx(t,c[0],c[1],c[2])]=wcode(r.a,r.sp,r.sq);if(valid2(t)){s.c=t.c;n--}}return s}
+function holeHas(h,c){const [p,q]=OTH[h.ax];return c[p]===h.p&&c[q]===h.q&&c[h.ax]>=h.k0&&c[h.ax]<=h.k1}
+function genShape(level,stage){for(let t=0;t<60;t++){const b=carve(level);const s={X:b.X,Y:b.Y,Z:b.Z,c:b.c,holes:[]};
+ if(stage==='H3'){addHoles(s,level>=3?2:1);if(!s.holes.length)continue}
+ if(stage==='H4'){addSlopes(s,level>=2?2:1);if(!s.c.some(v=>v>1))continue}
+ if(valid2(s))return s}
+ const b=carve(level);return {X:b.X,Y:b.Y,Z:b.Z,c:b.c,holes:[]}}
+function mutate2(t,level){const s=clone2(t);const r=Math.random();
+ if(s.holes.length&&r<0.5){const i=rnd(s.holes.length),h={...s.holes[i]};const k=rnd(3);
+  if(k===0){h.p+=pick([-1,1])}else if(k===1){h.q+=pick([-1,1])}else{if(h.open0&&h.open1){if(h.k1>h.k0){h.open0=false;h.k0++}else return null}else{return null}}
+  s.holes[i]=h;
+  // re-fit run ends after moving
+  if(k<2){const [p,q]=OTH[h.ax];const at=kk=>{const rr=[0,0,0];rr[h.ax]=kk;rr[p]=h.p;rr[q]=h.q;return codeAt(s,rr[0],rr[1],rr[2])};
+   if(h.open0&&h.open1){let k0=h.k0,k1=h.k1;while(at(k0-1)===1)k0--;while(at(k1+1)===1)k1++;h.k0=k0;h.k1=k1}}
+  return valid2(s)?s:null}
+ const wedges=cellsAll(s).filter(c=>c[3]>1);
+ if(wedges.length&&r<0.55){const c=pick(wedges);const w=wpar(c[3]);
+  if(Math.random()<0.5){for(const [x,y,z,code] of cellsAll(s))if(code===c[3]){const P=[x,y,z],o=OTH[w.a];if(P[o[0]]===c[o[0]]&&P[o[1]]===c[o[1]])s.c[idx(s,x,y,z)]=1}}
+  else{const runs=slopeRuns(s);if(!runs.length)return null;const rr=pick(runs);for(const cc of rr.cells)s.c[idx(s,cc[0],cc[1],cc[2])]=wcode(rr.a,rr.sp,rr.sq)}
+  return valid2(s)?s:null}
+ const n=1+(level>=2&&Math.random()<0.5?1:0);
+ for(let k=0;k<n;k++){for(let g=0;g<40;g++){const x=rnd(s.X),y=rnd(s.Y),z=rnd(s.Z);const cur=codeAt(s,x,y,z);
+  if(cur){if(s.holes.some(h=>holeHas(h,[x,y,z])))continue;s.c[idx(s,x,y,z)]=0;break}
+  if(N6.some(d=>codeAt(s,x+d[0],y+d[1],z+d[2])===1)){s.c[idx(s,x,y,z)]=1;break}}}
+ return valid2(s)?s:null}
+// ==/CORE2==
 const $=s=>document.querySelector(s);
 const main=$('#main');
 const store={pts:0,best:0};
@@ -251,26 +440,35 @@ const takeUp=()=>{const m=upMsg;upMsg='';return m};
 function miss(){streak=0;updStats()}
 const AB='ABCD';
 
-function segEnds(s){return s.o==='H'?[[s.from,s.L],[s.to,s.L]]:[[s.L,s.from],[s.L,s.to]]}
-function drawView(map,W,H,ox,oy,u,opt={}){
- let g='';const P=(h,v)=>[ox+h*u,oy-v*u];
+const STG={H1:'奥の段差・溝',H2:'裏側・下側も',H3:'穴と中心線',H4:'斜面'};
+const stgLabel=()=>`ステージ${stage.slice(1)} ${STG[stage]}`;
+const TCLS={vis:'vline',hid:'hline',ctr:'cline'};
+function drawItems(items,W,H,ox,oy,u,opt={}){
+ let g='';const P=(h,v)=>[+(ox+h*u).toFixed(2),+(oy-v*u).toFixed(2)];
  for(let i=0;i<=W;i++)g+=`<line class="gridl" x1="${ox+i*u}" y1="${oy}" x2="${ox+i*u}" y2="${oy-H*u}"/>`;
  for(let j=0;j<=H;j++)g+=`<line class="gridl" x1="${ox}" y1="${oy-j*u}" x2="${ox+W*u}" y2="${oy-j*u}"/>`;
- const segs=merged(map,opt.skip);
- for(const s of [...segs.filter(x=>x.hid),...segs.filter(x=>!x.hid)]){const [a,b]=segEnds(s),p=P(...a),q=P(...b);
-  g+=`<line class="${s.hid?'hline':'vline'}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`}
- if(opt.hl){const [a,b]=segEnds(opt.hl),p=P(...a),q=P(...b);g+=`<line class="hl" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`}
+ const one=(it,cls)=>{if(it.k==='C'){const c=P(...it.c);return `<circle class="${cls}" cx="${c[0]}" cy="${c[1]}" r="${(it.r*u).toFixed(2)}"/>`}
+  const a=P(...it.a),b=P(...it.b);return `<line class="${cls}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`};
+ for(const t of ['ctr','hid','vis'])for(const it of items)if(it.t===t)g+=one(it,TCLS[t]);
+ if(opt.hl)g+=one(opt.hl,'hl');
+ for(const mk of opt.marks||[]){
+  if(mk.kind==='miss'){const c=P(mk.h,mk.v);g+=`<path class="missx" d="M${c[0]-6} ${c[1]-6}L${c[0]+6} ${c[1]+6}M${c[0]+6} ${c[1]-6}L${c[0]-6} ${c[1]+6}"/>`;continue}
+  const bb=geoBox(mk.geo),pad=0.22,x0=P(bb[0]-pad,bb[3]+pad),x1=P(bb[2]+pad,bb[1]-pad);
+  g+=`<rect class="spot ${mk.kind}" x="${x0[0]}" y="${x0[1]}" width="${(x1[0]-x0[0]).toFixed(1)}" height="${(x1[1]-x0[1]).toFixed(1)}" rx="10"/><text class="spotn" x="${x0[0]+4}" y="${x0[1]-4}">${mk.label}</text>`}
  return g}
-function viewSVG(v,opt={}){const u=opt.u||36,m=12,w=v.W*u+2*m,h=v.H*u+2*m;
- return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${opt.label||'投影図'}">${drawView(opt.map||v.map,v.W,v.H,m,m+v.H*u,u,opt)}</svg>`}
+function geoBox(items){let a=[1e9,1e9,-1e9,-1e9];for(const it of items){const ps=it.k==='C'?[[it.c[0]-it.r,it.c[1]-it.r],[it.c[0]+it.r,it.c[1]+it.r]]:[it.a,it.b];for(const p of ps){a[0]=Math.min(a[0],p[0]);a[1]=Math.min(a[1],p[1]);a[2]=Math.max(a[2],p[0]);a[3]=Math.max(a[3],p[1])}}return a}
+function viewSVG(v,opt={}){const u=opt.u||36,m=14,w=v.W*u+2*m,h=v.H*u+2*m;
+ return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${opt.label||'投影図'}">${drawItems(opt.items||v.items,v.W,v.H,m,m+v.H*u,u,opt)}</svg>`}
+function sheetLayout(s,u){const m=14,G=u*0.9,lt=24,X=s.X,Y=s.Y,Z=s.Z;const topY0=m+lt,fb=topY0+Y*u+G+Z*u,rx=m+X*u+G;
+ return {u,m,topY0,fb,rx,W:rx+Math.max(Y*u,u*3.6)+m,H:fb+lt+m,org:{top:[m,topY0+Y*u],front:[m,fb],right:[rx,fb]}}}
 function sheetSVG(s,opt={}){
- const V=opt.views||viewsOf(s),u=opt.u||40,m=14,G=u*0.9,lt=24,X=s.X,Y=s.Y,Z=s.Z;
- const topY0=m+lt,frontTop=topY0+Y*u+G,fb=frontTop+Z*u,rx=m+X*u+G,W=rx+Math.max(Y*u,u*3.6)+m,H=fb+lt+m;
- let g=drawView(V.top.map,X,Y,m,topY0+Y*u,u)+drawView(V.front.map,X,Z,m,fb,u)+drawView(V.right.map,Y,Z,rx,fb,u);
+ const V=opt.views||viewsOf2(s),u=opt.u||40,Ly=sheetLayout(s,u),{m,topY0,fb,rx,W,H}=Ly;
+ const it=k=>(opt.items&&opt.items[k])||V[k].items,mk=k=>({marks:(opt.marks&&opt.marks[k])||[]});
+ let g=drawItems(it('top'),V.top.W,V.top.H,...Ly.org.top,u,mk('top'))+drawItems(it('front'),V.front.W,V.front.H,...Ly.org.front,u,mk('front'))+drawItems(it('right'),V.right.W,V.right.H,...Ly.org.right,u,mk('right'));
  const st=opt.status||{};const cls=k=>st[k]===undefined?'lbl':(st[k]?'lbl ok':'lbl ng');const mk2=k=>st[k]===undefined?'':(st[k]?' ✓':' ✗');
  const sn=opt.snap!==false;const fz=(u*0.38).toFixed(1);const lab=(k,x,y,t)=>`<text class="${cls(k)}${sn?' snapl':''}" ${sn?`data-snap="${k}"`:''} x="${x}" y="${y}" style="font-size:${fz}px">${t}${mk2(k)}${sn?'<title>クリックすると立体がこの向きに回ります</title>':''}</text>`;
  g+=lab('top',m,topY0-8,`平面図<tspan style="font-size:${(fz*0.8).toFixed(1)}px">（上から）</tspan>`)+lab('front',m,fb+20,`正面図<tspan style="font-size:${(fz*0.8).toFixed(1)}px">（正面から）</tspan>`)+lab('right',rx,fb+20,`右側面図<tspan style="font-size:${(fz*0.8).toFixed(1)}px">（右から）</tspan>`);
- return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="三面図（第三角法）">${g}</svg>`}
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="三面図（第三角法）"${opt.id?` id="${opt.id}"`:''}>${g}</svg>`}
 const ARW={front:{c:s=>[s.X/2,0,s.Z/2],n:[0,-1,0]},top:{c:s=>[s.X/2,s.Y/2,s.Z],n:[0,0,1]},right:{c:s=>[s.X,s.Y/2,s.Z/2],n:[1,0,0]}};
 const DEG=Math.PI/180,ISO={yaw:-45,pitch:35.26};
 const SNAP={front:{yaw:0,pitch:0},back:{yaw:180,pitch:0},right:{yaw:-90,pitch:0},left:{yaw:90,pitch:0},top:{yaw:0,pitch:90},bottom:{yaw:0,pitch:-90},home:ISO};
@@ -279,13 +477,8 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const newView=()=>({...ISO});
 function cam(v){const t=v.yaw*DEG,p=v.pitch*DEG,ct=Math.cos(t),st=Math.sin(t),cp=Math.cos(p),sp=Math.sin(p);
  return {sx:r=>r[0]*ct-r[1]*st,up:r=>r[2]*cp+(r[0]*st+r[1]*ct)*sp,dep:r=>(r[0]*st+r[1]*ct)*cp-r[2]*sp}}
-const FACES=[
- {n:[0,0,1],c:'ft',q:(x,y,z)=>[[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]]},
- {n:[0,0,-1],c:'fd',q:(x,y,z)=>[[x,y,z],[x+1,y,z],[x+1,y+1,z],[x,y+1,z]]},
- {n:[0,-1,0],c:'ff',q:(x,y,z)=>[[x,y,z],[x+1,y,z],[x+1,y,z+1],[x,y,z+1]]},
- {n:[0,1,0],c:'fbk',q:(x,y,z)=>[[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]]},
- {n:[1,0,0],c:'fr',q:(x,y,z)=>[[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]]},
- {n:[-1,0,0],c:'fl',q:(x,y,z)=>[[x,y,z],[x,y+1,z],[x,y+1,z+1],[x,y,z+1]]}];
+const meshCache=new Map();
+function meshOf(s){const k=s.X+'x'+s.Y+'x'+s.Z+':'+s.c.join('')+':'+JSON.stringify(s.holes||[]);let m=meshCache.get(k);if(!m){m=buildMesh(s);if(meshCache.size>300)meshCache.clear();meshCache.set(k,m)}return m}
 function view3D(s,v,o={}){
  const C=cam(v),S=30,ct=[s.X/2,s.Y/2,s.Z/2],al=o.alpha==null?1:o.alpha;
  const rel=p=>[p[0]-ct[0],p[1]-ct[1],p[2]-ct[2]];
@@ -298,16 +491,16 @@ function view3D(s,v,o={}){
   const a=P([-m,-m,0]),b=P([s.X+m,-m,0]),t=P([s.X/2,-m-0.6,0]);
   g+=`<line class="fmark" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>`+(o.arrow==='front'?'':`<text class="fmt" x="${t[0].toFixed(1)}" y="${(t[1]+5).toFixed(1)}" text-anchor="middle">正面</text>`)}
  const fs=[];
- for(const [x,y,z] of cells(s)){const cd=C.dep(rel([x+.5,y+.5,z+.5]));
-  for(const F of FACES){const nb=[x+F.n[0],y+F.n[1],z+F.n[2]];if(get(s,nb[0],nb[1],nb[2]))continue;
-   const fac=C.dep(F.n)<-1e-6;if(!fac&&al>=1)continue;
-   fs.push({q:F.q(x,y,z),c:F.c,d:al<1?C.dep(rel([x+.5+F.n[0]*.5,y+.5+F.n[1]*.5,z+.5+F.n[2]*.5])):cd,o:[x,y,z],nb})}}
+ for(const f of meshOf(s).faces){const fac=C.dep(f.n)<-1e-6;if(!fac&&al>=1)continue;
+  const cen=f.pts.reduce((a,p)=>[a[0]+p[0]/f.pts.length,a[1]+p[1]/f.pts.length,a[2]+p[2]/f.pts.length],[0,0,0]);
+  fs.push({f,fac,d:al<1?C.dep(rel(cen)):C.dep(rel([f.cell[0]+.5,f.cell[1]+.5,f.cell[2]+.5])),cen})}
  fs.sort((a,b)=>b.d-a.d);
- for(const f of fs)g+=`<polygon class="${f.c} fc" data-o="${f.o}" data-c="${f.nb}"${al<1?` fill-opacity="${al.toFixed(2)}"`:''} points="${pts(f.q)}"/>`;
- if(o.edges)for(const {e,hid} of o.edges){const p2=[...e.pos];p2[e.a]+=1;const a=P(e.pos),b=P(p2);
-  g+=`<line class="acc" ${hid?'stroke-dasharray="6 5"':''} x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>`}
+ for(const {f,fac,cen} of fs){g+=`<polygon class="${f.cls} fc" data-o="${f.cell}"${f.nb?` data-c="${f.nb}"`:''}${al<1?` fill-opacity="${al.toFixed(2)}"`:''} points="${pts(f.pts)}"/>`;
+  if(f.holes&&(fac||al<1))for(const h of f.holes)g+=`<polygon class="holeo"${al<1?` fill-opacity="${Math.max(al,0.35).toFixed(2)}"`:''} points="${pts(circle3(cen,h.ax,HR))}"/>`}
+ if(o.edges)for(const e of o.edges){const q=e.poly.map(P);const d=q.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')+(e.poly.length>2?'Z':'');
+  g+=`<path class="acc" d="${d}" ${e.hid?'stroke-dasharray="6 5"':e.ctr?'stroke-dasharray="12 4 3 4"':''}/>`}
  if(o.arrow){const w=ARW[o.arrow],c=w.c(s),a=P(c.map((x,i)=>x+w.n[i]*1.8)),b=P(c.map((x,i)=>x+w.n[i]*0.2));
-  const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);const lab=`${VW[o.arrow].from}から見る`;
+  const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);const lab=`${VW2[o.arrow].from}から見る`;
   if(l<14){g+=`<circle class="arwo" cx="${b[0].toFixed(1)}" cy="${b[1].toFixed(1)}" r="9"/><circle class="arwh" cx="${b[0].toFixed(1)}" cy="${b[1].toFixed(1)}" r="3.5"/><text class="albl" x="${b[0].toFixed(1)}" y="${(b[1]-15).toFixed(1)}" text-anchor="middle">${lab}（いまこの向き）</text>`}
   else{const ux=dx/l,uy=dy/l,hx=b[0]-ux*11,hy=b[1]-uy*11;
    g+=`<line class="arw" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}"/><polygon class="arwh" points="${b[0].toFixed(1)},${b[1].toFixed(1)} ${(hx-uy*6).toFixed(1)},${(hy+ux*6).toFixed(1)} ${(hx+uy*6).toFixed(1)},${(hy-ux*6).toFixed(1)}"/>`;
@@ -338,34 +531,34 @@ const nextBtn=t=>`<div class="row"><button class="pri" id="next">▶ ${t||'次�
 
 /* ---------- mode 1: 立体当て ---------- */
 let Q1=null;
+const same3=(a,b)=>['front','top','right'].every(k=>a[k].sig===b[k].sig);
 function new1(){
  for(let tries=0;tries<40;tries++){
-  const t=carve(L),tv=viewsOf(t),cand=[];
-  for(let k=0;k<120&&cand.length<25;k++){const d=mutate(t,L);if(!d)continue;const dv=viewsOf(d);
-   if(['front','top','right'].every(v=>dv[v].sig===tv[v].sig))continue;
-   if(cand.some(c=>['front','top','right'].every(v=>c.v[v].sig===dv[v].sig)))continue;
+  const t=genShape(L,stage),tv=viewsOf2(t),cand=[];
+  for(let k=0;k<70&&cand.length<14;k++){const d=mutate2(t,L);if(!d)continue;const dv=viewsOf2(d);
+   if(same3(dv,tv)||cand.some(c=>same3(c.v,dv)))continue;
    const m=['front','top','right'].filter(v=>dv[v].sig===tv[v].sig).length;cand.push({s:d,v:dv,key:(L>=2?m:0)+Math.random()*1.5})}
   if(cand.length<3)continue;cand.sort((a,b)=>b.key-a.key);
   Q1={t,tv,no:++qno,opts:shuffle([{s:t,v:tv,ok:true},...cand.slice(0,3).map(c=>({s:c.s,v:c.v,ok:false}))]),view:newView(),answered:false};
   return render1()}
 }
 function render1(){const q=Q1;
- main.innerHTML=`<section class="card sheet"><p class="cap"><span>この三面図に合う立体はどれ？</span><span>かくれ線（破線）もヒントです</span></p>${sheetSVG(q.t,{views:q.tv})}${titleBlock(q.no)}</section>
+ main.innerHTML=`<section class="card sheet"><p class="cap"><span>この三面図に合う立体はどれ？</span><span>${stgLabel()}</span></p>${sheetSVG(q.t,{views:q.tv})}${titleBlock(q.no)}</section>
  <section class="card"><div class="vhead"><div class="vcube inl">${cubeHTML(q.view)}</div><div><p class="cap" style="margin:0"><span>立体を選ぶ</span></p><p class="dir">${dirLine(q.view)}</p><p class="hint"><span class="m">どれかの立体をドラッグすると、4つまとめて回ります。</span><span class="t">立体を横になぞると4つまとめて回ります（縦はスクロール）。</span>十字ボタン（▲▼◀▶）でも回せます。キューブの面や三面図の図名を押すと、その向きにそろいます。</p></div></div>
  <div class="ch-grid">${q.opts.map((o,i)=>`<div class="ch ${q.answered?(o.ok?'ok':(i===q.pick?'ng':'')):''}"><span class="tag">${AB[i]}</span><div class="viewer card3d"><div class="vw-main" data-m="c${i}">${view3D(o.s,q.view)}</div>${i===0?rotHint:''}</div><button class="pickb" data-pick="${i}"${q.answered?' disabled':''}>${AB[i]} を選ぶ</button></div>`).join('')}</div>
  ${fbBox(q,'▶ 立体を回して確かめ、「A を選ぶ」などのボタンで答えよう。')}
  ${q.answered?nextBtn()+(q.cmp||''):''}</section>`}
 function choose1(i){const q=Q1;if(q.answered)return;q.answered=true;q.pick=i;const o=q.opts[i];const ci=q.opts.findIndex(x=>x.ok);
- if(o.ok){q.fbc='ok';const n=award(10*L);q.fb=`<b class="good">せいかい！</b> ${gain(n)}<br>三面図の実線・破線と立体がぴったり対応しています。${takeUp()}`}
- else{miss();const st={},bad=[];['front','top','right'].forEach(k=>{st[k]=o.v[k].sig===q.tv[k].sig;if(!st[k])bad.push(VW[k].name)});
+ if(o.ok){q.fbc='ok';const n=award(10*L);q.fb=`<b class="good">せいかい！</b> ${gain(n)}<br>三面図の線と立体がぴったり対応しています。${takeUp()}`}
+ else{miss();const st={},bad=[];['front','top','right'].forEach(k=>{st[k]=o.v[k].sig===q.tv[k].sig;if(!st[k])bad.push(VW2[k].name)});
   q.fbc='ng';q.fb=`<b class="bad">ざんねん…</b> ${AB[i]} ではなかった。<br>この立体だと${bad.join('・')}が問題と合わない。正解は ${AB[ci]} だ。`;
   q.cmp=`<p class="cap" style="margin-top:14px"><span>${AB[i]} の立体の三面図（✗が問題と違う図）</span></p><div class="sheet cmp">${sheetSVG(o.s,{views:o.v,status:st,u:30,snap:false})}</div>`}
  render1();showFb()}
 
 /* ---------- mode 2: ブロック組み立て ---------- */
 let Q2=null;
-function new2(){const t=carve(L);Q2={t,tv:viewsOf(t),u:mk(t.X,t.Y,t.Z),view:newView(),tool:'add',done:false,reveal:false,no:++qno};render2()}
-function render2(){const b=Q2,n=count(b.u),uv=n?viewsOf(b.u):null,st={};
+function new2(){const b=carve(L);const t={X:b.X,Y:b.Y,Z:b.Z,c:b.c,holes:[]};const u=mk(t.X,t.Y,t.Z);u.holes=[];Q2={t,tv:viewsOf2(t),u,view:newView(),tool:'add',done:false,reveal:false,no:++qno};render2()}
+function render2(){const b=Q2,n=count(b.u),uv=n?viewsOf2(b.u):null,st={};
  ['front','top','right'].forEach(k=>st[k]=!!uv&&uv[k].sig===b.tv[k].sig);
  if(st.front&&st.top&&st.right&&!b.done&&!b.reveal){b.done=true;b.fbc='ok';
   const same=b.u.c.every((v,i)=>v===b.t.c[i]);
@@ -384,54 +577,62 @@ function edit2(el,del){const b=Q2;if(b.done||b.reveal)return;
 
 /* ---------- mode 3: かくれ線 図選び ---------- */
 let Q3=null;
-const K3={ok:'正解！ 奥に隠れた稜線が、破線（かくれ線）で正しく描かれています。',omit:'かくれ線が省略されています。見えない形も破線で表さないと、形が伝わりません。',solid:'隠れている稜線まで実線になっています。実線は「この方向から見えている線」だけです。',near:'別の形の図です。破線の位置と長さを、立体の段差や溝と見比べてみましょう。'};
+const K3={ok:'奥に隠れた稜線が、破線（かくれ線）で正しく描かれている。',omit:'かくれ線が省略されている。見えない形も破線で表さないと、形が伝わらない。',solid:'隠れている稜線まで実線になっている。実線は「この方向から見えている線」だけだ。',nocenter:'穴の中心線（細い一点鎖線）が抜けている。穴には必ず中心線を描く。',near:'別の形の図だ。破線の位置と長さを、立体の段差・溝・穴と見比べてみよう。'};
 function new3(){
  for(let tries=0;tries<300;tries++){
-  const s=carve(L),vk=stage==='H1'?'front':pick(['front','top','right']),V=viewsOf(s),v=V[vk],mp=v.map;
-  if(![...mp.values()].some(x=>x.hid))continue;
-  const omit=new Map([...mp].filter(([k,x])=>!x.hid)),solid=new Map([...mp].map(([k,x])=>[k,{...x,hid:false}]));
-  let near=null;
-  for(let g=0;g<80;g++){const d=mutate(s,L);if(!d)continue;const dm=viewsOf(d)[vk].map;if(![...dm.values()].some(x=>x.hid))continue;
-   if([mp,omit,solid].some(m=>sigOf(m)===sigOf(dm)))continue;near=dm;break}
-  if(!near)continue;if(new Set([mp,omit,solid,near].map(sigOf)).size<4)continue;
-  Q3={s,vk,v,no:++qno,view:newView(),alpha:0,hint:false,answered:false,opts:shuffle([{m:mp,k:'ok'},{m:omit,k:'omit'},{m:solid,k:'solid'},{m:near,k:'near'}])};
+  const s=genShape(L,stage),vk=stage==='H1'?'front':pick(['front','top','right']),V=viewsOf2(s),v=V[vk],its=v.items;
+  if(!its.some(x=>x.t==='hid'))continue;
+  const vars={ok:its,omit:its.filter(x=>x.t!=='hid'),solid:its.map(x=>x.t==='hid'?{...x,t:'vis'}:x)};
+  if(its.some(x=>x.t==='ctr'))vars.nocenter=its.filter(x=>x.t!=='ctr');
+  for(let g=0;g<60;g++){const d=mutate2(s,L);if(!d)continue;const dv=viewsOf2(d)[vk];if(!dv.items.some(x=>x.t==='hid'))continue;if(dv.sig!==v.sig){vars.near=dv.items;break}}
+  const order=shuffle(Object.keys(vars).filter(k=>k!=='ok'));if(vars.nocenter){order.splice(order.indexOf('nocenter'),1);order.unshift('nocenter')}
+  const opts=[{items:vars.ok,k:'ok'}],sigs=new Set([v.sig]);
+  for(const k of order){if(opts.length>=4)break;const sg=sigItems(vars[k]);if(sigs.has(sg))continue;sigs.add(sg);opts.push({items:vars[k],k})}
+  if(opts.length<4)continue;
+  Q3={s,vk,v,no:++qno,view:newView(),alpha:0,hint:false,answered:false,opts:shuffle(opts)};
   return render3()}
 }
 function iso3(){const q=Q3;const al=q.answered&&q.alpha===0?0.55:1-q.alpha;
- return view3D(q.s,q.view,{alpha:al,arrow:q.vk,edges:q.answered?[...q.v.map.values()].filter(x=>x.hid).flatMap(x=>x.src):null})}
+ return view3D(q.s,q.view,{alpha:al,arrow:q.vk,edges:q.answered?q.v.items.filter(x=>x.t==='hid').flatMap(it=>srcOf(q.v,it)):null})}
 function render3(){const q=Q3;
- main.innerHTML=`<section class="card sheet"><p class="cap"><span>矢印の方向から見た<b>${VW[q.vk].name}</b>はどれ？</span><span>${stage==='H1'?'H1 奥の段差・溝':'H2 裏側・下側も'}</span></p>
+ main.innerHTML=`<section class="card sheet"><p class="cap"><span>矢印の方向から見た<b>${VW2[q.vk].name}</b>はどれ？</span><span>${stgLabel()}</span></p>
  ${viewerHTML('iso',iso3(),q.view)}
  <div class="row"><label class="slab" for="al">透かす${q.hint&&!q.answered?'（ヒント使用：得点半分）':''}</label><input type="range" id="al" min="0" max="85" step="1" value="${Math.round(q.alpha*100)}" style="flex:1;min-width:120px"></div>${titleBlock(q.no)}</section>
- <section class="card"><p class="cap"><span>${VW[q.vk].name}を選ぶ</span><span>太い実線＝見える線　細い破線＝かくれ線</span></p>
- <div class="ch-grid">${q.opts.map((o,i)=>`<div class="ch ${q.answered?(o.k==='ok'?'ok':(i===q.pick?'ng':'')):''}" data-ch="${i}" role="button" tabindex="0" aria-label="選択肢${AB[i]}"><span class="tag">${AB[i]}</span>${viewSVG(q.v,{map:o.m,u:34})}</div>`).join('')}</div>
+ <section class="card"><p class="cap"><span>${VW2[q.vk].name}を選ぶ</span><span>太い実線＝見える線　細い破線＝かくれ線　一点鎖線＝中心線</span></p>
+ <div class="ch-grid">${q.opts.map((o,i)=>`<div class="ch ${q.answered?(o.k==='ok'?'ok':(i===q.pick?'ng':'')):''}" data-ch="${i}" role="button" tabindex="0" aria-label="選択肢${AB[i]}"><span class="tag">${AB[i]}</span>${viewSVG(q.v,{items:o.items,u:34})}</div>`).join('')}</div>
  ${fbBox(q,'▶ 正しい図をクリックして答えよう。答えると、左の立体にかくれ線の正体が朱色で現れる。')}${q.answered?nextBtn():''}</section>`}
 function choose3(i){const q=Q3;if(q.answered)return;q.answered=true;q.pick=i;const o=q.opts[i];
- if(o.k==='ok'){q.fbc='ok';const n=award((q.hint?5:10)*L);q.fb=`<b class="good">せいかい！</b> ${gain(n)}<br>${K3.ok.replace('正解！ ','')} 左の朱色の破線が、その稜線だ。${takeUp()}`}
+ if(o.k==='ok'){q.fbc='ok';const n=award((q.hint?5:10)*L);q.fb=`<b class="good">せいかい！</b> ${gain(n)}<br>${K3.ok} 左の朱色の破線が、その稜線だ。${takeUp()}`}
  else{miss();q.fbc='ng';q.fb=`<b class="bad">ざんねん…</b> ${K3[o.k]}<br>正解は ${AB[q.opts.findIndex(x=>x.k==='ok')]}。左の朱色の破線が、隠れている稜線だ。`}
  render3();showFb()}
 
 /* ---------- mode 4: 実線？破線？ ---------- */
 let R4=null;
-const MON={H1:{name:'ハセンゴースト',cls:''},H2:{name:'ウラガワゴースト',cls:' dark'}};
+const MON={H1:{name:'ハセンゴースト',cls:''},H2:{name:'ウラガワゴースト',cls:' dark'},H3:{name:'アナボコゴースト',cls:' hole'},H4:{name:'ナナメゴースト',cls:' slope'}};
 const ghostSVG=c=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path class="ghost${c}" d="M18 92 L18 48 Q18 12 50 12 Q82 12 82 48 L82 92 L73 84 L64 92 L55 84 L50 90 L45 84 L36 92 L27 84 Z"/><ellipse class="eye" cx="38" cy="46" rx="5" ry="7"/><ellipse class="eye" cx="62" cy="46" rx="5" ry="7"/></svg>`;
+const A4all=[['vis','実線'],['hid','かくれ線'],['ctr','中心線'],['none','描かない']];
+const A4=()=>A4all.filter(a=>a[0]!=='ctr'||stage==='H3');
 function new4(){R4={i:0,n:10,score:0,ehp:7,emax:7,php:4,pmax:4,q:null,done:false,mon:MON[stage],t0:Date.now()};next4()}
+function emptyUnits(v,avoid){const c=[];const segOK=(a,b)=>{const Lk=lineKey(a,b),t0=Math.min(Lk.t(a),Lk.t(b)),t1=Math.max(Lk.t(a),Lk.t(b));
+  if(v.items.some(it=>it.k==='L'&&it.key===Lk.key&&it.t1>t0+1e-6&&it.t0<t1-1e-6))return false;
+  const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(v.items.some(it=>it.k==='C'&&Math.hypot(it.c[0]-mid[0],it.c[1]-mid[1])<it.r+0.35))return false;
+  if(avoid&&avoid.some(p=>Math.hypot(p[0]-mid[0],p[1]-mid[1])<0.6))return false;return true};
+ for(let Lc=1;Lc<v.H;Lc++)for(let i=0;i<v.W;i++){const a=[i,Lc],b=[i+1,Lc];if(segOK(a,b))c.push({k:'L',t:'none',a,b})}
+ for(let Lc=1;Lc<v.W;Lc++)for(let i=0;i<v.H;i++){const a=[Lc,i],b=[Lc,i+1];if(segOK(a,b))c.push({k:'L',t:'none',a,b})}
+ return c}
 function next4(){
  if(R4.ehp<=0||R4.php<=0||R4.i>=R4.n){R4.done=true;R4.sec=Math.round((Date.now()-R4.t0)/1000);
   if(R4.ehp<=0&&!R4.bonus){R4.bonus=award(20*L);R4.up=takeUp()}return render4()}
  for(let t=0;t<400;t++){
-  const s=carve(L),vk=stage==='H1'?'front':pick(['front','top','right']),v=viewsOf(s)[vk],mp=v.map,r=Math.random();
-  const want=r<0.42?'hid':r<0.84?'vis':'none';let seg,skip=new Set(),src=[];
-  if(want==='none'){const c=[];
-   for(let Lc=1;Lc<v.H;Lc++)for(let i=0;i<v.W;i++)if(!mp.has('H,'+Lc+','+i))c.push({o:'H',L:Lc,from:i,to:i+1});
-   for(let Lc=1;Lc<v.W;Lc++)for(let i=0;i<v.H;i++)if(!mp.has('V,'+Lc+','+i))c.push({o:'V',L:Lc,from:i,to:i+1});
-   if(!c.length)continue;seg=pick(c)}
-  else{const segs=merged(mp).filter(x=>x.hid===(want==='hid'));if(!segs.length)continue;seg=pick(segs);
-   for(let i=seg.from;i<seg.to;i++){const k=seg.o+','+seg.L+','+i;skip.add(k);src.push(...mp.get(k).src.filter(x=>x.hid===(want==='hid')))}}
-  R4.q={s,vk,v,seg,skip,src,want,answered:false,view:newView(),alpha:0,hint:false};R4.i++;return render4()}
+  const s=genShape(L,stage),vk=stage==='H1'?'front':pick(['front','top','right']),v=viewsOf2(s)[vk],r=Math.random();
+  const want=stage==='H3'?(r<0.33?'hid':r<0.6?'vis':r<0.8?'ctr':'none'):(r<0.42?'hid':r<0.84?'vis':'none');
+  let tgt,rest=v.items;
+  if(want==='none'){const c=emptyUnits(v);if(!c.length)continue;tgt=pick(c)}
+  else{const c=v.items.filter(x=>x.t===want);if(!c.length)continue;tgt=pick(c);rest=v.items.filter(x=>x!==tgt)}
+  const src=want==='none'?[]:srcOf(v,tgt);
+  R4.q={s,vk,v,tgt,rest,src,want,answered:false,view:newView(),alpha:0,hint:false};R4.i++;return render4()}
 }
-const A4=[['vis','実線'],['hid','かくれ線'],['none','描かない']];
-const E4={vis:'実線（外形線）だ。この方向から直接見えている稜線だ。',hid:'かくれ線だ。奥にある稜線が、手前のブロックに隠れている。',none:'線は描かない。ここは面が平らにつながっていて、稜線（面の折れ目）がない。'};
+const E4={vis:'実線（外形線）だ。この方向から直接見えている稜線だ。',hid:'かくれ線だ。奥にある稜線や穴の輪郭が、手前の形に隠れている。',ctr:'中心線（細い一点鎖線）だ。穴の中心を示す線で、穴があるところに描く。',none:'線は描かない。ここは面が平らにつながっていて、稜線（面の折れ目）がない。'};
 function iso4(){const q=R4.q;return view3D(q.s,q.view,{alpha:1-q.alpha,arrow:q.vk,edges:q.answered?q.src:null})}
 const hearts=(n,m)=>'♥'.repeat(Math.max(0,n))+'♡'.repeat(Math.max(0,m-n));
 function battleHead(hit){const r=R4;return `<div class="battle"><div class="mon${hit?' hit':''}">${ghostSVG(r.mon.cls)}</div><div style="flex:1"><div class="mname">${r.mon.name}</div>
@@ -441,27 +642,106 @@ function render4(hit){const r=R4;
  if(r.done){const win=r.ehp<=0,lose=r.php<=0;
   main.innerHTML=`<section class="card sheet result">${battleHead(false)}<p class="big">${win?`${r.mon.name}をたおした！`:lose?'ちからつきた…':'時間切れ…'}</p>
   <div class="fb">${win?`<b class="good">しょうり！</b> 戦いのボーナスとして ${gain(r.bonus)}${r.up||''}`:'<b class="bad">まけてしまった…</b> でも、まちがえた線こそ成長のたね。立体を回して奥の稜線を探してみよう。'}<br>${r.score}問正解・${r.sec}秒の戦いだった。</div>${nextBtn('もう一度たたかう')}</section>
-  <section class="card"><p class="cap"><span>線の見分け方（ひっさつの心得）</span></p><ul class="tips"><li>見えている稜線 → 太い実線</li><li>手前の形に隠れた稜線 → 細い破線（かくれ線）</li><li>同じ場所に重なったら実線を優先</li><li>面が平らにつながる所には線を描かない</li></ul></section>`;return}
- const q=r.q;
- main.innerHTML=`<section class="card sheet"><p class="cap"><span>${r.i}ターン目</span><span>${stage==='H1'?'H1 奥の段差・溝':'H2 裏側・下側も'}</span></p>
+  <section class="card"><p class="cap"><span>線の見分け方（ひっさつの心得）</span></p><ul class="tips"><li>見えている稜線 → 太い実線</li><li>手前の形に隠れた稜線や穴の輪郭 → 細い破線（かくれ線）</li><li>穴の中心 → 細い一点鎖線（中心線）</li><li>重なったら 実線 → かくれ線 → 中心線 の順に優先</li><li>面が平らにつながる所には線を描かない</li></ul></section>`;return}
+ const q=r.q,A=A4();
+ main.innerHTML=`<section class="card sheet"><p class="cap"><span>${r.i}ターン目</span><span>${stgLabel()}</span></p>
  ${viewerHTML('iso',iso4(),q.view)}
  <div class="row"><label class="slab" for="al">透かす${q.hint&&!q.answered?'（ヒント使用：けいけんち半分）':''}</label><input type="range" id="al" min="0" max="85" step="1" value="${Math.round(q.alpha*100)}" style="flex:1;min-width:120px"></div></section>
- <section class="card">${battleHead(hit)}<p class="cap"><span>${VW[q.vk].name}の<b class="accent">朱色の線</b>は、本来どう描く？</span></p>
- <div class="sheet cmp">${viewSVG(q.v,{skip:q.skip,hl:q.seg,u:44})}</div>
- <div class="ans">${A4.map(([k,t],i)=>`<button data-a="${k}" class="${q.answered?(k===q.want?'okb':(k===q.pick?'ngb':'')):''}">${t}<span class="kbd">${i+1}</span></button>`).join('')}</div>
- ${fbBox(q,`▶ ${r.mon.name}があらわれた！ 朱色の線を見きわめて攻撃しよう（1・2・3キーでも答えられる）。`)}${q.answered?nextBtn(r.ehp<=0||r.php<=0||r.i>=r.n?'戦いの結果へ':'次のターンへ'):''}</section>`}
+ <section class="card">${battleHead(hit)}<p class="cap"><span>${VW2[q.vk].name}の<b class="accent">朱色の線</b>は、本来どう描く？</span></p>
+ <div class="sheet cmp">${viewSVG(q.v,{items:q.rest,hl:q.tgt,u:44})}</div>
+ <div class="ans" style="grid-template-columns:repeat(${A.length},minmax(0,1fr))">${A.map(([k,t],i)=>`<button data-a="${k}" class="${q.answered?(k===q.want?'okb':(k===q.pick?'ngb':'')):''}">${t}<span class="kbd">${i+1}</span></button>`).join('')}</div>
+ ${fbBox(q,`▶ ${r.mon.name}があらわれた！ 朱色の線を見きわめて攻撃しよう（数字キーでも答えられる）。`)}${q.answered?nextBtn(r.ehp<=0||r.php<=0||r.i>=r.n?'戦いの結果へ':'次のターンへ'):''}</section>`}
 function ans4(k){const r=R4,q=r.q;if(!q||q.answered)return;q.answered=true;q.pick=k;
  if(k===q.want){r.score++;r.ehp--;const n=award((q.hint?3:5)*L);q.fbc='ok';q.fb=`<b class="good">せいかい！</b> ${r.mon.name}に 1 のダメージ！ ${gain(n)}<br>${E4[q.want]}${takeUp()}`}
  else{miss();r.php--;q.fbc='ng';q.fb=`<b class="bad">ざんねん…</b> ${r.mon.name}のこうげき！ 1 のダメージをうけた。<br>${E4[q.want]}`}
- if(q.want!=='none')q.fb+='<br>左の立体の朱色の線が、その稜線だ。';render4(k===q.want);showFb()}
+ if(q.want!=='none')q.fb+='<br>左の立体の朱色の線が、その線の正体だ。';render4(k===q.want);showFb()}
+
+/* ---------- mode 5: 検図の砦 ---------- */
+let Q5=null;
+const robotSVG=`<svg viewBox="0 0 100 100" aria-hidden="true"><line x1="50" y1="6" x2="50" y2="20" class="rb-l"/><circle cx="50" cy="6" r="5" class="rb-a"/><rect x="18" y="20" width="64" height="48" rx="10" class="rb-h"/><rect x="28" y="32" width="16" height="14" rx="3" class="rb-e"/><rect x="56" y="32" width="16" height="14" rx="3" class="rb-e"/><rect x="36" y="54" width="28" height="6" rx="3" class="rb-m"/><rect x="26" y="72" width="48" height="22" rx="6" class="rb-h"/><rect x="40" y="78" width="20" height="10" rx="2" class="rb-e"/></svg>`;
+const KIND5={missHid:'かくれ線の抜け：隠れた稜線や穴の輪郭が、破線で描かれていない。',toHid:'線の種類の間違い：見えている線なのに破線（かくれ線）になっている。',toVis:'線の種類の間違い：隠れている線なのに実線になっている。',extra:'余計な線：面が平らにつながる所に、線を描いてしまっている。',missVis:'外形線の抜け：見えている稜線（実線）が描かれていない。',missCtr:'中心線の抜け：穴の中心線（細い一点鎖線）が描かれていない。',shift:'形の食い違い：この部分だけ、3Dモデルやほかの図と形が合っていない。'};
+const mid2=it=>it.k==='C'?it.c:[(it.a[0]+it.b[0])/2,(it.a[1]+it.b[1])/2];
+function new5(){Q5=null;const type=Math.random()<0.65?'draw':'model';
+ for(let tries=0;tries<80&&!Q5;tries++)Q5=type==='draw'?mk5draw():mk5model();
+ if(!Q5)Q5=mk5draw();Q5.no=++qno;Q5.view=newView();render5()}
+function mk5draw(){
+ const s=genShape(L,stage),V=viewsOf2(s),vks=stage==='H1'?['front']:['front','top','right'];
+ const r=Math.random(),nErr=r<0.2?0:r<0.7?1:2;
+ const items={front:[...V.front.items],top:[...V.top.items],right:[...V.right.items]};
+ const spots=[];const shifted=new Set();
+ const farFrom=(vk,geo)=>spots.filter(sp=>sp.vk===vk).every(sp=>sp.geo.every(g=>geo.every(h=>Math.hypot(mid2(g)[0]-mid2(h)[0],mid2(g)[1]-mid2(h)[1])>0.7)));
+ const makers={
+  missHid:vk=>{const c=items[vk].filter(x=>x.t==='hid');if(!c.length)return null;const it=pick(c);return {geo:[it],apply:()=>{items[vk]=items[vk].filter(x=>x!==it)}}},
+  toHid:vk=>{const c=items[vk].filter(x=>x.t==='vis'&&x.k==='L'&&!onFrame(V[vk],x));if(!c.length)return null;const it=pick(c),nw={...it,t:'hid'};return {geo:[nw],apply:()=>{items[vk]=items[vk].map(x=>x===it?nw:x)}}},
+  toVis:vk=>{const c=items[vk].filter(x=>x.t==='hid');if(!c.length)return null;const it=pick(c),nw={...it,t:'vis'};return {geo:[nw],apply:()=>{items[vk]=items[vk].map(x=>x===it?nw:x)}}},
+  extra:vk=>{const c=emptyUnits(V[vk],spots.filter(sp=>sp.vk===vk).flatMap(sp=>sp.geo.map(mid2)));if(!c.length)return null;const it={...pick(c),t:'vis'};return {geo:[it],apply:()=>{items[vk]=[...items[vk],it]}}},
+  missVis:vk=>{const c=items[vk].filter(x=>x.t==='vis'&&x.k==='L'&&!onFrame(V[vk],x));if(!c.length)return null;const it=pick(c);return {geo:[it],apply:()=>{items[vk]=items[vk].filter(x=>x!==it)}}},
+  missCtr:vk=>{const c=items[vk].filter(x=>x.t==='ctr');if(!c.length)return null;const it=pick(c);return {geo:[it],apply:()=>{items[vk]=items[vk].filter(x=>x!==it)}}},
+  shift:vk=>{if(spots.some(sp=>sp.vk===vk))return null;for(let g=0;g<30;g++){const m=mutate2(s,L);if(!m)continue;const mv=viewsOf2(m)[vk];if(mv.sig===V[vk].sig)continue;
+    const cs=new Set(V[vk].items.map(itemSig)),ms=new Set(mv.items.map(itemSig));const diff=[...mv.items.filter(x=>!cs.has(itemSig(x))),...V[vk].items.filter(x=>!ms.has(itemSig(x)))];
+    if(diff.length<1||diff.length>4)continue;return {geo:diff,apply:()=>{items[vk]=[...mv.items];shifted.add(vk)}}}return null}};
+ const kinds=Object.keys(makers);
+ for(let e=0;e<nErr;e++){let done=false;for(let g=0;g<30&&!done;g++){const k=pick(kinds),vk=pick(vks);if(shifted.has(vk))continue;const r2=makers[k](vk);if(!r2||!farFrom(vk,r2.geo))continue;
+   if(k==='shift'&&spots.some(sp=>sp.vk===vk))continue;r2.apply();spots.push({vk,kind:k,geo:r2.geo,found:false});done=true}}
+ if(spots.length!==nErr)return null;
+ return {type:'draw',s,V,items,spots,misses:[],submitted:false}}
+function onFrame(v,it){const a=it.a,b=it.b;return (Math.abs(a[0]-b[0])<1e-6&&(Math.abs(a[0])<1e-6||Math.abs(a[0]-v.W)<1e-6))||(Math.abs(a[1]-b[1])<1e-6&&(Math.abs(a[1])<1e-6||Math.abs(a[1]-v.H)<1e-6))}
+function mk5model(){const s=genShape(L,stage),V=viewsOf2(s);let m=s,MV=V;
+ if(Math.random()>0.3){m=null;for(let g=0;g<40;g++){const d=mutate2(s,L);if(!d)continue;const dv=viewsOf2(d);if(!same3(dv,V)){m=d;MV=dv;break}}if(!m)return null}
+ const bad=['front','top','right'].filter(k=>MV[k].sig!==V[k].sig);
+ return {type:'model',s,V,m,MV,bad,sel:new Set(),submitted:false}}
+function iso5(){const q=Q5;return view3D(q.type==='draw'?q.s:q.m,q.view,{})}
+function marks5(){const q=Q5,mk={front:[],top:[],right:[]};
+ q.spots.forEach((sp,i)=>{if(sp.found||q.submitted)mk[sp.vk].push({kind:sp.found?'found':'reveal',geo:sp.geo,label:i+1})});
+ for(const ms of q.misses)mk[ms.vk].push({kind:'miss',h:ms.h,v:ms.v});return mk}
+function render5(){const q=Q5;
+ const head=`<div class="robo-head"><div class="robo">${robotSVG}</div><div><div class="mname">ロボ製図士 ズメンロボ</div><p class="hint" style="margin:2px 0 0">${q.type==='draw'?'3Dモデルから図面を自動で描いたよ。検図をおねがいします！':'図面から3Dモデルを自動で作ったよ。検図をおねがいします！'}</p></div></div>`;
+ if(q.type==='draw'){const found=q.spots.filter(s=>s.found).length;
+  main.innerHTML=`<section class="card sheet"><p class="cap"><span>3Dモデル（正しい形）</span><span>${stgLabel()}</span></p>${viewerHTML('m5',iso5(),q.view)}</section>
+  <section class="card">${head}<p class="cap"><span>ロボが描いた三面図：間違っている所をタップ</span><span>見つけた ${found}か所・空振り ${q.misses.length}回</span></p>
+  <div class="sheet cmp robo-sheet">${sheetSVG(q.s,{views:q.V,items:q.items,marks:marks5(),u:40,snap:false,id:'robosheet'})}</div>
+  ${q.submitted?'':`<div class="row"><button class="pri" data-b="submit5">検図完了（提出する）</button><span class="hint">間違いは0〜2か所。なければそのまま提出</span></div>`}
+  ${fbBox(q,'▶ 3Dモデルと図面を見比べよう。線の抜け・余計な線・線の種類・形のずれに注意。間違いの場所（線がない所も）をタップしよう。')}
+  ${q.submitted?nextBtn()+`<p class="cap" style="margin-top:14px"><span>正しい三面図</span></p><div class="sheet cmp">${sheetSVG(q.s,{views:q.V,u:30,snap:false})}</div>`:''}</section>`}
+ else{const BT=['front','top','right'];
+  main.innerHTML=`<section class="card sheet"><p class="cap"><span>図面（正しい）</span><span>${stgLabel()}</span></p>${sheetSVG(q.s,{views:q.V})}${titleBlock(q.no)}</section>
+  <section class="card">${head}<p class="cap"><span>ロボが作った3Dモデル：図面どおり？</span></p>${viewerHTML('m5',iso5(),q.view)}
+  <p class="cap" style="margin-top:10px"><span>図面と合わない図をすべて選ぶ（すべて合っていれば何も選ばない＝合格）</span></p>
+  <div class="ans">${BT.map(k=>`<button data-tg="${k}" class="${q.submitted?(q.bad.includes(k)?'okb':q.sel.has(k)?'ngb':''):(q.sel.has(k)?'on':'')}"${q.submitted?' disabled':''}>${VW2[k].name}と合わない</button>`).join('')}</div>
+  ${q.submitted?'':`<div class="row"><button class="pri" data-b="judge5">${q.sel.size?'判定する（不合格）':'判定する（合格）'}</button></div>`}
+  ${fbBox(q,'▶ モデルを回して、図面の3つの図と1つずつ見比べよう。かくれ線や穴・斜面の位置にも注意。')}
+  ${q.submitted?nextBtn()+`<p class="cap" style="margin-top:14px"><span>ロボのモデルを三面図にすると（✗が図面と違う図）</span></p><div class="sheet cmp">${sheetSVG(q.m,{views:q.MV,status:Object.fromEntries(BT.map(k=>[k,!q.bad.includes(k)])),u:30,snap:false})}</div>`:''}</section>`}}
+function tap5(e,svg){const q=Q5;if(!q||q.type!=='draw'||q.submitted)return;
+ const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());
+ const Ly=sheetLayout(q.s,40);let hit=null;
+ for(const vk of ['front','top','right']){const [ox,oy]=Ly.org[vk],v=q.V[vk],h=(p.x-ox)/40,vv=(oy-p.y)/40;if(h>-0.5&&h<v.W+0.5&&vv>-0.5&&vv<v.H+0.5){hit={vk,h,v:vv};break}}
+ if(!hit)return;const dist=(it)=>{if(it.k==='C')return Math.abs(Math.hypot(hit.h-it.c[0],hit.v-it.c[1])-it.r);const ax=it.b[0]-it.a[0],ay=it.b[1]-it.a[1],l2=ax*ax+ay*ay||1;let t=((hit.h-it.a[0])*ax+(hit.v-it.a[1])*ay)/l2;t=Math.max(0,Math.min(1,t));return Math.hypot(hit.h-(it.a[0]+ax*t),hit.v-(it.a[1]+ay*t))};
+ const sp=q.spots.find(sp=>!sp.found&&sp.vk===hit.vk&&sp.geo.some(g=>dist(g)<0.3));
+ if(sp){sp.found=true;q.fbc='ok';q.fb=`<b class="good">はっけん！</b> ${KIND5[sp.kind]}`}
+ else if(q.spots.some(sp=>sp.found&&sp.vk===hit.vk&&sp.geo.some(g=>dist(g)<0.3))){return}
+ else{q.misses.push(hit);q.fbc='ng';q.fb=q.items[hit.vk].some(it=>dist(it)<0.25)?'<b class="bad">そこは正しい…</b> その線はモデルどおりに描けている。':'<b class="bad">そこに間違いはない…</b> 3Dモデルと見比べて、もう一度さがそう。'}
+ render5()}
+function submit5(){const q=Q5;if(q.submitted)return;q.submitted=true;const tot=q.spots.length,f=q.spots.filter(s=>s.found).length,ms=q.misses.length;
+ const perfect=f===tot&&ms===0;let n=0;
+ if(f||perfect)n=award(f*6*L+(perfect?10*L:0));if(!perfect)miss();
+ const list=q.spots.map((sp,i)=>`<br>${i+1}. ${VW2[sp.vk].name}：${KIND5[sp.kind]}${sp.found?'（発見）':'（見落とし）'}`).join('');
+ q.fbc=perfect?'ok':'ng';
+ q.fb=(perfect?`<b class="good">検図かんぺき！</b> `:`<b class="bad">検図けっか…</b> `)+(tot?`間違いは ${tot}か所、見つけたのは ${f}か所。`:'この図面に間違いはなかった。')+(ms?`空振り ${ms}回。`:'')+(n?` ${gain(n)}`:'')+list+(tot===0&&perfect?'<br>正しい図面を「正しい」と判断するのも、検図の大事な力だ。':'')+(n?takeUp():'');
+ render5();showFb()}
+function judge5(){const q=Q5;if(q.submitted)return;q.submitted=true;const ok=q.bad.length===q.sel.size&&q.bad.every(k=>q.sel.has(k));
+ const sameShape=q.m===q.s;
+ if(ok){q.fbc='ok';const n=award(12*L);q.fb=`<b class="good">判定せいかい！</b> ${gain(n)}<br>`+(q.bad.length?`ロボのモデルは ${q.bad.map(k=>VW2[k].name).join('・')}と合っていなかった。`:sameShape?'ロボのモデルは図面どおりだった。合格！':'形は図面の作者の想定と違うかもしれないが、三面図はすべて一致している。図面だけでは区別できない例だ。')+takeUp()}
+ else{miss();q.fbc='ng';q.fb=`<b class="bad">判定ミス…</b> `+(q.bad.length?`正しくは ${q.bad.map(k=>VW2[k].name).join('・')}と合わない。`:'ロボのモデルは図面どおりで、合格が正解だった。')+'<br>下の三面図で、どこが違うか確かめよう。'}
+ render5();showFb()}
 
 function showFb(){if(innerWidth<760){const f=main.querySelector('.fb');if(f)requestAnimationFrame(()=>f.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}))}}
 /* ---------- 3D view plumbing ---------- */
-function curView(){return mode===1?Q1&&Q1.view:mode===2?Q2&&Q2.view:mode===3?Q3&&Q3.view:R4&&!R4.done&&R4.q&&R4.q.view}
+function curView(){return mode===1?Q1&&Q1.view:mode===2?Q2&&Q2.view:mode===3?Q3&&Q3.view:mode===5?Q5&&Q5.view:R4&&!R4.done&&R4.q&&R4.q.view}
 function redraw3D(){const v=curView();if(!v)return;
  if(mode===1)Q1.opts.forEach((o,i)=>{const el=main.querySelector(`[data-m="c${i}"]`);if(el)el.innerHTML=view3D(o.s,v)});
  const m=main.querySelector('[data-m="ed"]');if(m&&mode===2)m.innerHTML=ed2();
  const iso=main.querySelector('[data-m="iso"]');if(iso)iso.innerHTML=mode===3?iso3():iso4();
+ const m5=main.querySelector('[data-m="m5"]');if(m5&&mode===5)m5.innerHTML=iso5();
  main.querySelectorAll('.cv').forEach(e=>e.innerHTML=cubeSVG(v));main.querySelectorAll('.dir').forEach(e=>e.innerHTML=dirLine(v))}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function animateTo(v,tg){const y0=v.yaw,p0=v.pitch,dy=normA(tg.yaw-y0),t0=performance.now(),T=RM?0:420;
@@ -481,8 +761,8 @@ let wiggled=false;
 function wiggle(){if(wiggled||RM)return;wiggled=true;const v=curView();if(!v)return;const y0=v.yaw,t0=performance.now()+350,T=1600;
  const step=now=>{const k=Math.max(0,Math.min(1,(now-t0)/T));v.yaw=normA(y0+28*Math.sin(k*Math.PI*2)*(1-k*0.3));redraw3D();if(k<1)requestAnimationFrame(step);else{v.yaw=y0;redraw3D()}};requestAnimationFrame(step)}
 /* ---------- shell ---------- */
-const MODES={1:{start:new1},2:{start:new2},3:{start:new3},4:{start:new4}};
-function start(){$('#stagebox').style.display=mode>=3?'flex':'none';
+const MODES={1:{start:new1},2:{start:new2},3:{start:new3},4:{start:new4},5:{start:new5}};
+function start(){$('#stagebox').style.display=mode===2?'none':'flex';
  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',+b.dataset.mode===mode));
  document.querySelectorAll('[data-lv]').forEach(b=>b.classList.toggle('on',+b.dataset.lv===L));
  document.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('on',b.dataset.st===stage));
@@ -506,6 +786,9 @@ document.addEventListener('click',e=>{const t=e.target;
  if(mode===2){const tl=t.closest('[data-tool]');if(tl){Q2.tool=tl.dataset.tool;return render2()}
   const b=t.closest('[data-b]');if(b){const k=b.dataset.b;if(k==='clear'&&!Q2.done&&!Q2.reveal)Q2.u.c.fill(0);if(k==='reveal'&&!Q2.done){Q2.reveal=true;miss()}return render2()}
   if(t.closest('[data-m="ed"] polygon'))return edit2(t,false)}
+ if(mode===5&&Q5){const b=t.closest('[data-b]');if(b&&b.dataset.b==='submit5')return submit5();if(b&&b.dataset.b==='judge5')return judge5();
+  const tg=t.closest('[data-tg]');if(tg&&!Q5.submitted){const k=tg.dataset.tg;Q5.sel.has(k)?Q5.sel.delete(k):Q5.sel.add(k);return render5()}
+  const sv=t.closest('#robosheet');if(sv)return tap5(e,sv)}
  if(mode===3||mode===4){const q=mode===3?Q3:R4.q;if(!q)return;const b=t.closest('[data-b]');
   if(mode===3){const c=t.closest('[data-ch]');if(c)return choose3(+c.dataset.ch)}
   if(mode===4){const a=t.closest('[data-a]');if(a)return ans4(a.dataset.a)}}
@@ -523,8 +806,8 @@ document.addEventListener('keydown',e=>{
  if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-ch]')){e.preventDefault();e.target.click();return}
  const AK={ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,-15],ArrowDown:[0,15]}[e.key];
  if(AK&&e.target.closest&&e.target.closest('.viewer,.ch')){const v=curView();if(v){e.preventDefault();v.yaw=normA(v.yaw+AK[0]);v.pitch=clamp(v.pitch+AK[1],-90,90);redraw3D()}return}
- if(mode===4&&R4&&R4.q&&!R4.done&&['1','2','3'].includes(e.key))ans4(A4[+e.key-1][0]);
+ if(mode===4&&R4&&R4.q&&!R4.done){const A=A4(),i=+e.key-1;if(i>=0&&i<A.length)ans4(A[i][0])}
 });
-try{const u=JSON.parse(localStorage.getItem('zumen-lab-ui')||'{}');if(u.mode)mode=u.mode;if(u.L)L=u.L;if(u.stage)stage=u.stage}catch(e){}
+try{const u=JSON.parse(localStorage.getItem('zumen-lab-ui')||'{}');if(u.mode)mode=u.mode;if(u.L)L=u.L;if(u.stage&&STG[u.stage])stage=u.stage}catch(e){}
 updStats();start();try{$('#startBtn').focus()}catch(e){}
 }</script></body></html>
