@@ -61,7 +61,7 @@ button.pri{background:var(--navy);color:#fff;border:2px solid var(--navy);font-f
 .gridl{stroke:var(--grid);stroke-width:1}
 .hl{stroke:var(--acc);stroke-width:6;stroke-linecap:round;animation:pulse 1.3s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.3}}@media(prefers-reduced-motion:reduce){.hl{animation:none}}
-.ft{fill:var(--bt)}.ff{fill:var(--bf)}.fr{fill:var(--br)}.fl{fill:var(--bl)}.fb{fill:var(--bb)}.fd{fill:var(--bd)}.fc{stroke:var(--bs);stroke-width:1.2;stroke-linejoin:round}
+.ft{fill:var(--bt)}.ff{fill:var(--bf)}.fr{fill:var(--br)}.fl{fill:var(--bl)}.fbk{fill:var(--bb)}.fd{fill:var(--bd)}.fc{stroke:var(--bs);stroke-width:1.2;stroke-linejoin:round}
 .floor{fill:var(--floor);stroke:var(--line);stroke-width:1}
 .edit polygon{cursor:pointer}.edit polygon:hover{fill:#f5c3b9}
 .viewer{position:relative;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:8px}.viewer:active{cursor:grabbing}
@@ -259,7 +259,7 @@ const FACES=[
  {n:[0,0,1],c:'ft',q:(x,y,z)=>[[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]]},
  {n:[0,0,-1],c:'fd',q:(x,y,z)=>[[x,y,z],[x+1,y,z],[x+1,y+1,z],[x,y+1,z]]},
  {n:[0,-1,0],c:'ff',q:(x,y,z)=>[[x,y,z],[x+1,y,z],[x+1,y,z+1],[x,y,z+1]]},
- {n:[0,1,0],c:'fb',q:(x,y,z)=>[[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]]},
+ {n:[0,1,0],c:'fbk',q:(x,y,z)=>[[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]]},
  {n:[1,0,0],c:'fr',q:(x,y,z)=>[[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]]},
  {n:[-1,0,0],c:'fl',q:(x,y,z)=>[[x,y,z],[x,y+1,z],[x,y+1,z+1],[x,y,z+1]]}];
 function view3D(s,v,o={}){
