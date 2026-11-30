@@ -64,6 +64,10 @@ button.pri{background:var(--navy);color:#fff;border:2px solid var(--navy);font-f
 circle.vline,circle.hline,circle.hl{fill:none}
 .fsl{fill:#93b4d8}.holeo{fill:#1b2b3d;stroke:var(--bs);stroke-width:1}
 .spot{fill:none;stroke:var(--acc);stroke-width:3}.spot.reveal{stroke-dasharray:7 5}.spotn{fill:var(--acc);font-size:15px;font-weight:700;font-family:var(--pix)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.tools button{min-height:40px;padding:0 12px;font-family:var(--pix)}
+.draw-area svg{cursor:crosshair;touch-action:manipulation}
+.sdot{fill:var(--mute)}.sdot2{fill:var(--line)}.pend{fill:none;stroke:var(--acc);stroke-width:3}
+.errx{stroke:var(--acc);stroke-width:7;stroke-opacity:.55;stroke-linecap:round;fill:none}.errm{stroke:var(--acc);stroke-width:7;stroke-opacity:.55;stroke-linecap:round;fill:none}
 .missx{stroke:var(--mute);stroke-width:3;stroke-linecap:round;fill:none}
 .robo-sheet svg{cursor:crosshair}
 .robo-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}.robo{width:64px;flex:none}.rb-h{fill:light-dark(#dfe6ee,#2c3744);stroke:var(--ink);stroke-width:3}.rb-e{fill:var(--navy);stroke:var(--ink);stroke-width:2}.rb-m{fill:var(--acc)}.rb-l{stroke:var(--ink);stroke-width:3}.rb-a{fill:var(--gold);stroke:var(--ink);stroke-width:2}
@@ -126,7 +130,7 @@ button,[data-ch],.vcf{touch-action:manipulation}
 .viewer,.cv{-webkit-touch-callout:none}
 .ch .viewer{touch-action:pan-y}
 @media(hover:none){.kbd{display:none}}
-@media(max-width:1000px){nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}nav button{white-space:normal;line-height:1.3;padding:6px 8px;font-size:15px}nav small{display:block;margin:2px 0 0;font-size:11px}}
+@media(max-width:1000px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}nav button{white-space:normal;line-height:1.3;padding:6px 8px;font-size:15px}nav small{display:block;margin:2px 0 0;font-size:11px}}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.ans button{font-size:15px}.viewer>.vw-main svg{max-height:310px}.card3d svg{max-height:150px}}
 @media(max-width:600px){.hero-in{padding:14px 14px 12px;gap:10px}.sub{display:none}
  .status{margin-left:0;width:100%;min-width:0;grid-template-columns:auto auto auto auto auto auto;gap:2px 8px;font-size:13px;padding:8px 12px;align-items:center}
@@ -143,7 +147,7 @@ button,[data-ch],.vcf{touch-action:manipulation}
 </style></head><body>
 <header><div class="hero-in"><div><h1><span class="t1">テルえもんクエスト外伝</span><span class="t2">〜図面と立体をつなぐ者〜</span></h1><p class="sub">三面図から立体を、立体から三面図を。かくれ線まで読み解き、図面と立体をつなぐ者をめざす冒険。</p></div>
 <div class="win status" aria-label="ステータス"><span class="rk" id="s-rank">見習い製図士</span><span>レベル</span><b id="s-lv">1</b><span>けいけんち</span><b id="s-pts">0</b><span>コンボ</span><b id="s-streak">0</b><div class="expbar"><i id="s-bar"></i></div><small id="s-next">次の称号まで 100</small><button id="help">冒険の手引き</button></div></div></header>
-<div class="bar"><nav aria-label="ダンジョン"><button data-mode="1">立体当ての森<small>立体当て 2D→3D</small></button><button data-mode="2">ブロックの塔<small>組み立て 2D→3D</small></button><button data-mode="3">かくれ線の迷宮<small>図選び 3D→2D</small></button><button data-mode="4">破線の闘技場<small>実線？破線？バトル</small></button><button data-mode="5">検図の砦<small>AIの図面・モデルを検図</small></button></nav>
+<div class="bar"><nav aria-label="ダンジョン"><button data-mode="1">立体当ての森<small>立体当て 2D→3D</small></button><button data-mode="2">ブロックの塔<small>組み立て 2D→3D</small></button><button data-mode="3">かくれ線の迷宮<small>図選び 3D→2D</small></button><button data-mode="4">破線の闘技場<small>実線？破線？バトル</small></button><button data-mode="5">検図の砦<small>AIの図面・モデルを検図</small></button><button data-mode="6">作図の工房<small>自分で描く 3D→2D</small></button></nav>
 <div class="ctl"><div class="seg" role="group" aria-label="難しさ">難しさ <button data-lv="1">★</button><button data-lv="2">★★</button><button data-lv="3">★★★</button></div>
 <div class="seg" id="stagebox" role="group" aria-label="ステージ">ステージ <button data-st="H1">1 奥の段差・溝</button><button data-st="H2">2 裏側・下側も</button><button data-st="H3">3 穴と中心線</button><button data-st="H4">4 斜面</button></div></div></div>
 <main id="main"></main>
@@ -156,10 +160,10 @@ button,[data-ch],.vcf{touch-action:manipulation}
 <h3>図面の決まりごと</h3><ul><li><b>第三角法</b>：正面図の上に平面図（上から見た図）、右に右側面図（右から見た図）を置きます。</li><li><b>太い実線</b>：その方向から見えている稜線（外形線）。</li><li><b>細い破線</b>：手前の形に隠れて見えない稜線（かくれ線）。</li><li><b>細い一点鎖線</b>：穴の中心を示す線（中心線）。穴の円には十字に、横から見た穴には軸に沿って描きます。</li><li>線が重なる場所は、実線 → かくれ線 → 中心線 の順に優先します。</li><li>面が平らにつながる所には線を描きません。</li></ul>
 <h3>遊べる機器</h3><ul><li>パソコン・スマホ・タブレットのどれでも遊べます。画面の大きさに合わせて配置が変わります。</li><li>スマホ・タブレットでは、立体を<b>横になぞると回転</b>し、縦になぞると画面がスクロールします。上下左右の角度は、向きキューブの下の十字ボタン（▲▼◀▶）や、キューブの面のタップ（キューブを指でなぞってもOK）で変えられます。</li><li>立体当ての森では、立体に触れても回答にはなりません。回して確かめてから、立体の下の「A を選ぶ」〜「D を選ぶ」ボタンで答えます。</li><li>ブロックの塔でブロックを消すときは、「消す」ボタンに切り替えてからタップします。</li></ul>
 <h3>立体の回し方と向きの確認</h3><ul><li>立体の上でドラッグすると自由に回転します（キーボードの矢印キーでも回せます）。</li><li>右上の<b>向きキューブ</b>の面（正面・上・右・背面など）をクリックすると、その方向から見た向きにそろいます。</li><li>キューブの下の<b>十字ボタン</b>（▲▼◀▶）を押すと、その方向へ回り込んで見られます。左右は45°ずつ、上下は30°ずつ動きます。真ん中の「等角」で最初の斜めの向きに戻ります。</li><li>三面図の図名（平面図・正面図・右側面図）をクリックすると、立体がその図と同じ向きに回ります。</li><li>立体の下の台にある朱色の線と「正面」の文字が、立体の正面側です。</li><li>立体の下に「いま見ている方向」が表示されます。</li></ul>
-<h3>5つのダンジョン</h3><ul><li><b>立体当ての森（立体当て）</b>：三面図に合う立体を4つから選びます。立体をドラッグすると4つまとめて回ります。間違えると、選んだ立体の三面図が出て、どの図が違うかがわかります。</li>
+<h3>6つのダンジョン</h3><ul><li><b>立体当ての森（立体当て）</b>：三面図に合う立体を4つから選びます。立体をドラッグすると4つまとめて回ります。間違えると、選んだ立体の三面図が出て、どの図が違うかがわかります。</li>
 <li><b>ブロックの塔（組み立て）</b>：三面図と同じになるようにブロックを積みます。床や面をクリックで置き（ドラッグは回転）、「消す」に切り替えるか右クリックで消します。三面図がそろえばクリアです。問題と違う形でも三面図が同じなら正解（別解）になります。</li>
 <li><b>かくれ線の迷宮（図選び）</b>：立体を見て、矢印の方向から見た図を選びます。不正解の選択肢は「かくれ線の省略」「実線で描いてしまう」「別の形」です。</li>
-<li><b>破線の闘技場（実線？破線？）</b>：図の中の朱色の線が「実線・かくれ線・描かない」のどれかを答えて、破線のモンスターと戦います。正解でモンスターに1ダメージ（HP7）、不正解で自分が1ダメージ（HP4）。キーボードの 1・2・3 でも答えられます。</li><li><b>検図の砦（AIの図面・モデルを検図）</b>：ロボ製図士が自動で作った成果物を、人の目でチェックします。「図面チェック」では、3Dモデルから描かれた三面図の間違い（線の抜け・余計な線・線の種類の間違い・形のずれ）をタップして見つけ、「検図完了」で提出します。間違いは0〜2か所で、ない場合もあります。「モデルチェック」では、図面から作られた3Dモデルを回して確かめ、図面と合わない図を選んで判定します。</li></ul>
+<li><b>破線の闘技場（実線？破線？）</b>：図の中の朱色の線が「実線・かくれ線・描かない」のどれかを答えて、破線のモンスターと戦います。正解でモンスターに1ダメージ（HP7）、不正解で自分が1ダメージ（HP4）。キーボードの 1・2・3 でも答えられます。</li><li><b>検図の砦（AIの図面・モデルを検図）</b>：ロボ製図士が自動で作った成果物を、人の目でチェックします。「図面チェック」では、3Dモデルから描かれた三面図の間違い（線の抜け・余計な線・線の種類の間違い・形のずれ）をタップして見つけ、「検図完了」で提出します。間違いは0〜2か所で、ない場合もあります。「モデルチェック」では、図面から作られた3Dモデルを回して確かめ、図面と合わない図を選んで判定します。</li><li><b>作図の工房（自分で描く）</b>：立体を見て、矢印の方向から見た図を方眼に自分で描きます。方眼の点を順にタップすると線がつながり、同じ点をもう一度タップするか「線を区切る」で終わります。線の種類（実線・かくれ線、ステージ3では中心線と穴の円）を切り替えて描き、「採点する」で正解と比べます。抜けている線・余計な線・種類の違う線が赤で示され、同じお題で描き直して練習することもできます。</li></ul>
 <h3>難しさとステージ</h3><ul><li>★：3×2×2、★★：4×3×2、★★★：4×3×3 のブロック。</li><li>ステージ1 奥の段差・溝：正面図を中心に出題。ステージ2 裏側・下側も：平面図・右側面図も出題。</li><li>ステージ3 穴と中心線：通し穴・止まり穴が入ります。穴は横から見るとかくれ線、正面から見ると円になり、中心線を描きます。</li><li>ステージ4 斜面：斜めに削った面が入ります。斜面は、ある図では斜めの線に、別の図では帯（2本の線）に見えます。</li><li>ステージはブロックの塔以外のダンジョンで選べます。</li></ul>
 <h3>けいけんちと称号</h3><ul><li>正解すると難しさに応じたけいけんちが入り、コンボ（連続正解）でボーナスがつきます。「透かす」ヒントを使うと半分になります。50ごとにレベルが上がります。</li><li>称号：見習い製図士 → 図面戦士（100）→ 投影の騎士（300）→ 立体の賢者（700）→ 図面と立体をつなぐ者（1200）。記録はこのブラウザに保存されます。</li></ul>
 <h3>コツ</h3><p>答えたあとは、立体に朱色で「線の正体」の稜線が表示されます。間違えた問題ほど、立体を回して確かめるのが上達の近道です。</p></div></div>
@@ -244,7 +248,7 @@ function mkT(X,Y,Z,rot,flip){let A=X,B=Y;for(let r=0;r<rot;r++)[A,B]=[B,A];
 // Cell codes: 0 empty, 1 cube, 2..13 wedge = 2 + a*4 + sp*2 + sq
 //   a: prism axis; (p,q) = OTH[a] (sorted other axes); (sp,sq): corner that is cut away.
 const OTH=[[1,2],[0,2],[0,1]];
-const HR=0.3; // hole radius (cell units)
+const HR=0.25; // hole radius (cell units)
 const codeAt=(s,x,y,z)=>(x>=0&&y>=0&&z>=0&&x<s.X&&y<s.Y&&z<s.Z)?s.c[idx(s,x,y,z)]:0;
 const wpar=code=>{const k=code-2;return {a:Math.floor(k/4),sp:(k>>1)&1,sq:k&1}};
 const wcode=(a,sp,sq)=>2+a*4+sp*2+sq;
@@ -344,7 +348,7 @@ function computeView(s,mesh,edges,vk){
   if(h.ax===V.d){const nearHigh=V.ds<0;const nearOpen=nearHigh?h.open1:h.open0;const ce=nearHigh?g.a1:g.a0;
    let type='hid';if(nearOpen){const pp=[...ce];type=occluded(mesh,V,pp)?'hid':'vis'}
    const c2=p2(V,ce);circles.push({c:c2,r:HR,type,src:circle3(ce,h.ax,HR)});
-   const ext=HR+0.2;for(const dd of [[1,0],[0,1]]){const a=[c2[0]-dd[0]*ext,c2[1]-dd[1]*ext],b=[c2[0]+dd[0]*ext,c2[1]+dd[1]*ext];
+   const ext=HR+0.25;for(const dd of [[1,0],[0,1]]){const a=[c2[0]-dd[0]*ext,c2[1]-dd[1]*ext],b=[c2[0]+dd[0]*ext,c2[1]+dd[1]*ext];
     const a3=[...ce],b3=[...ce];const ax3=dd[0]?V.h:V.v;a3[ax3]-=ext;b3[ax3]+=ext;addRaw(a3,b3,'ctr')}}
   else{const o=[0,1,2].find(k=>k!==h.ax&&k!==V.d);
    for(const sgn of [-1,1]){const a3=[...g.a0],b3=[...g.a1];a3[o]+=sgn*HR;b3[o]+=sgn*HR;addRaw(a3,b3,'hid')}
@@ -734,14 +738,97 @@ function judge5(){const q=Q5;if(q.submitted)return;q.submitted=true;const ok=q.b
  else{miss();q.fbc='ng';q.fb=`<b class="bad">判定ミス…</b> `+(q.bad.length?`正しくは ${q.bad.map(k=>VW2[k].name).join('・')}と合わない。`:'ロボのモデルは図面どおりで、合格が正解だった。')+'<br>下の三面図で、どこが違うか確かめよう。'}
  render5();showFb()}
 
+/* ---------- mode 6: 作図の工房 ---------- */
+let Q6=null;
+const T6={vis:'実線',hid:'かくれ線',ctr:'中心線',cvis:'円（実線）',chid:'円（かくれ線）',erase:'消しゴム'};
+function new6(){
+ for(let t=0;t<200;t++){const s=genShape(L,stage),vk=stage==='H1'?'front':pick(['front','top','right']),v=viewsOf2(s)[vk];
+  if(stage==='H3'&&!v.items.some(x=>x.t==='ctr'))continue;
+  if(stage!=='H1'&&L>=2&&!v.items.some(x=>x.t==='hid')&&Math.random()<0.7)continue;
+  Q6={s,vk,v,step:stage==='H3'?0.25:1,lines:[],circles:[],hist:[],pending:null,tool:'vis',graded:false,practice:false,alpha:0,hint:false,view:newView(),no:++qno};
+  return render6()}}
+const U6=()=>window.innerWidth<600?56:52;
+function layout6(){const q=Q6,u=U6(),m=u*0.55+6;return {u,m,w:q.v.W*u+2*m,h:q.v.H*u+2*m,ox:m,oy:m+q.v.H*u}}
+function userItems6(){const q=Q6;return [...q.lines.map(l=>({k:'L',t:l.t,a:l.a,b:l.b})),...q.circles.map(c=>({k:'C',t:c.t,c:c.c,r:HR}))]}
+function normItems(raw){const by=new Map();const out=[];
+ for(const it of raw){if(it.k==='C'){out.push(it);continue}const Lk=lineKey(it.a,it.b);let t0=Lk.t(it.a),t1=Lk.t(it.b);if(t0>t1)[t0,t1]=[t1,t0];
+  let g=by.get(Lk.key);if(!g){g={L:Lk,vis:[],hid:[],ctr:[]};by.set(Lk.key,g)}g[it.t].push([t0,t1])}
+ const union=iv=>{iv=iv.slice().sort((a,b)=>a[0]-b[0]);const o=[];for(const x of iv){const l=o[o.length-1];if(l&&x[0]<=l[1]+1e-6)l[1]=Math.max(l[1],x[1]);else o.push([...x])}return o};
+ for(const [key,g] of by)for(const t of ['vis','hid','ctr'])for(const [t0,t1] of union(g[t]))out.push({k:'L',t,key,t0,t1,a:g.L.at(t0),b:g.L.at(t1),L:g.L});
+ return out}
+function ivMinus(A,B){let res=A.map(x=>[...x]);for(const c of B){const nx=[];for(const x of res){if(c[1]<=x[0]+1e-6||c[0]>=x[1]-1e-6){nx.push(x);continue}if(c[0]>x[0]+1e-6)nx.push([x[0],c[0]]);if(c[1]<x[1]-1e-6)nx.push([c[1],x[1]])}res=nx}return res.filter(x=>x[1]-x[0]>1e-3)}
+function grade6(){const q=Q6,cor=q.v.items,usr=normItems(userItems6());
+ const keyInfo=new Map();const add=(arr,who)=>{for(const it of arr){if(it.k!=='L')continue;let g=keyInfo.get(it.key);if(!g){g={at:null,c:{vis:[],hid:[],ctr:[]},u:{vis:[],hid:[],ctr:[]}};keyInfo.set(it.key,g)}
+  g[who][it.t].push([it.t0,it.t1]);if(!g.at){const Lk=it.L||lineKey(it.a,it.b);g.at=Lk.at}}};
+ add(cor,'c');add(usr,'u');
+ const miss=[],extra=[];let lenC=0,lenOK=0,lenX=0;
+ for(const [key,g] of keyInfo)for(const t of ['vis','hid','ctr']){const C=g.c[t],Uu=g.u[t];
+  for(const [a,b] of C)lenC+=b-a;
+  const m=ivMinus(C,Uu),x=ivMinus(Uu,C);for(const [a,b] of m){miss.push({k:'L',t,key,t0:a,t1:b,a:g.at(a),b:g.at(b)});}for(const [a,b] of x){extra.push({k:'L',t,key,t0:a,t1:b,a:g.at(a),b:g.at(b)});lenX+=b-a}
+  lenOK+=C.reduce((s,[a,b])=>s+(b-a),0)-m.reduce((s,[a,b])=>s+(b-a),0)}
+ const cs=it=>it.t+rnd3(it.c[0])+','+rnd3(it.c[1]);
+ const cc=cor.filter(x=>x.k==='C'),uc=usr.filter(x=>x.k==='C');
+ for(const c of cc){lenC+=1;if(uc.some(u=>cs(u)===cs(c)))lenOK+=1;else miss.push(c)}
+ for(const u of uc)if(!cc.some(c=>cs(u)===cs(c))){extra.push(u);lenX+=1}
+ let swap=0;for(const x of extra){if(miss.some(m=>m.k===x.k&&(x.k==='C'?Math.hypot(m.c[0]-x.c[0],m.c[1]-x.c[1])<1e-3:m.key===x.key&&m.t1>x.t0+1e-6&&m.t0<x.t1-1e-6)&&m.t!==x.t))swap++}
+ const acc=lenC?Math.max(0,Math.round(lenOK/(lenC+lenX)*100)):0;
+ return {miss,extra,swap,acc,perfect:!miss.length&&!extra.length}}
+function iso6(){const q=Q6;const al=q.graded&&q.alpha===0?0.6:1-q.alpha;
+ return view3D(q.s,q.view,{alpha:al,arrow:q.vk,edges:q.graded&&q.res?q.res.miss.flatMap(it=>srcOf(q.v,it)):null})}
+function canvas6(){const q=Q6,Ly=layout6(),{u,ox,oy,w,h}=Ly;const items=userItems6();
+ let g=drawItems(items,q.v.W,q.v.H,ox,oy,u,{});
+ if(q.graded&&q.res)for(const it of q.res.extra){if(it.k==='C'){g+=`<circle class="errx" cx="${ox+it.c[0]*u}" cy="${oy-it.c[1]*u}" r="${HR*u}"/>`}else g+=`<line class="errx" x1="${ox+it.a[0]*u}" y1="${oy-it.a[1]*u}" x2="${ox+it.b[0]*u}" y2="${oy-it.b[1]*u}"/>`}
+ if(!q.graded){const st=q.step;for(let x=-0.5;x<=q.v.W+0.5+1e-9;x+=st)for(let y=-0.5;y<=q.v.H+0.5+1e-9;y+=st){const xi=Math.abs(x-Math.round(x))<1e-9&&Math.abs(y-Math.round(y))<1e-9;
+   if(!xi&&st===1)continue;g+=`<circle class="${xi?'sdot':'sdot2'}" cx="${(ox+x*u).toFixed(1)}" cy="${(oy-y*u).toFixed(1)}" r="${xi?3.2:1.8}"/>`}
+  if(q.pending)g+=`<circle class="pend" cx="${ox+q.pending[0]*u}" cy="${oy-q.pending[1]*u}" r="9"/>`}
+ return `<svg id="drawsvg" viewBox="0 0 ${w.toFixed(0)} ${h.toFixed(0)}" role="img" aria-label="作図用の方眼">${g}</svg>`}
+function render6(){const q=Q6,H3=stage==='H3';
+ const tools=['vis','hid',...(H3?['ctr','cvis','chid']:[]),'erase'];
+ const ans=q.graded&&q.res;
+ main.innerHTML=`<section class="card sheet"><p class="cap"><span>矢印の方向から見た<b>${VW2[q.vk].name}</b>を描こう</span><span>${stgLabel()}</span></p>
+ ${viewerHTML('w6',iso6(),q.view)}
+ <div class="row"><label class="slab" for="al">透かす${q.hint&&!q.graded?'（ヒント使用：けいけんち半分）':''}</label><input type="range" id="al" min="0" max="85" step="1" value="${Math.round(q.alpha*100)}" style="flex:1;min-width:120px"></div>${titleBlock(q.no)}</section>
+ <section class="card"><p class="cap"><span>${VW2[q.vk].name}を作図${q.practice?'（練習）':''}</span><span>${q.v.W}×${q.v.H}マス</span></p>
+ ${q.graded?'':`<div class="tools" role="group" aria-label="線の種類と道具">${tools.map(k=>`<button data-tool6="${k}" class="${q.tool===k?'on':''}">${T6[k]}</button>`).join('')}</div>`}
+ <div class="sheet cmp draw-area">${canvas6()}</div>
+ ${q.graded?'':`<div class="row"><button data-b6="undo">1つ戻す</button><button data-b6="clear">全部消す</button><button data-b6="end">線を区切る</button><button class="pri" data-b6="grade">採点する</button></div>`}
+ ${fbBox(q,q.tool==='erase'?'▶ 消したい線や円をタップしよう。':q.tool==='cvis'||q.tool==='chid'?'▶ 円の中心の点をタップすると、穴の円が描ける。':'▶ 点を順にタップすると線がつながる（同じ点をもう一度タップか「線を区切る」で終わり）。見えない稜線はかくれ線に切り替えて描こう。')}
+ ${q.graded?`<div class="row"><button class="pri" id="next">▶ 次の問題へ</button><button data-b6="redo">同じお題で描き直す</button></div>
+  <p class="cap" style="margin-top:14px"><span>正解の${VW2[q.vk].name}（赤＝あなたの図に抜けている線）</span></p><div class="sheet cmp">${ansSVG6()}</div>`:''}</section>`}
+function ansSVG6(){const q=Q6,{u,ox,oy,w,h}=layout6();let g=drawItems(q.v.items,q.v.W,q.v.H,ox,oy,u,{});
+ for(const it of q.res.miss){if(it.k==='C')g+=`<circle class="errm" cx="${ox+it.c[0]*u}" cy="${oy-it.c[1]*u}" r="${HR*u}"/>`;else g+=`<line class="errm" x1="${ox+it.a[0]*u}" y1="${oy-it.a[1]*u}" x2="${ox+it.b[0]*u}" y2="${oy-it.b[1]*u}"/>`}
+ return `<svg viewBox="0 0 ${w.toFixed(0)} ${h.toFixed(0)}" role="img" aria-label="正解の図">${g}</svg>`}
+function snap6(e,svg){const q=Q6,{u,ox,oy}=layout6();const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());
+ const h=(p.x-ox)/u,v=(oy-p.y)/u,st=q.step;const sh=Math.round(h/st)*st,sv=Math.round(v/st)*st;
+ if(sh<-0.5-1e-9||sh>q.v.W+0.5+1e-9||sv<-0.5-1e-9||sv>q.v.H+0.5+1e-9)return null;
+ if(Math.hypot((sh-h)*u,(sv-v)*u)>Math.max(22,st*u*0.6))return null;return [+sh.toFixed(3),+sv.toFixed(3),h,v]}
+function tap6(e,svg){const q=Q6;if(!q||q.graded)return;const sp=snap6(e,svg);
+ if(q.tool==='erase'){const {u,ox,oy}=layout6();const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());const h=(p.x-ox)/u,v=(oy-p.y)/u;
+  const dl=l=>{const ax=l.b[0]-l.a[0],ay=l.b[1]-l.a[1],l2=ax*ax+ay*ay||1;let t=((h-l.a[0])*ax+(v-l.a[1])*ay)/l2;t=Math.max(0,Math.min(1,t));return Math.hypot(h-(l.a[0]+ax*t),v-(l.a[1]+ay*t))};
+  let best=null,bd=0.3;q.lines.forEach((l,i)=>{const d=dl(l);if(d<bd){bd=d;best=['l',i]}});q.circles.forEach((c,i)=>{const d=Math.abs(Math.hypot(h-c.c[0],v-c.c[1])-HR);if(d<bd){bd=d;best=['c',i]}});
+  if(best){q.hist.push(JSON.stringify([q.lines,q.circles]));if(best[0]==='l')q.lines.splice(best[1],1);else q.circles.splice(best[1],1)}return redraw6()}
+ if(!sp)return;const P=[sp[0],sp[1]];
+ if(q.tool==='cvis'||q.tool==='chid'){q.hist.push(JSON.stringify([q.lines,q.circles]));const t=q.tool==='cvis'?'vis':'hid';q.circles=q.circles.filter(c=>Math.hypot(c.c[0]-P[0],c.c[1]-P[1])>1e-6);q.circles.push({c:P,t});return redraw6()}
+ if(!q.pending){q.pending=P;return redraw6()}
+ if(Math.hypot(q.pending[0]-P[0],q.pending[1]-P[1])<1e-6){q.pending=null;return redraw6()}
+ q.hist.push(JSON.stringify([q.lines,q.circles]));q.lines.push({a:q.pending,b:P,t:q.tool});q.pending=P;redraw6()}
+function redraw6(){const el=main.querySelector('.draw-area');if(el)el.innerHTML=canvas6()}
+function finish6(){const q=Q6;q.pending=null;q.res=grade6();q.graded=true;const r=q.res;
+ const nM=r.miss.length,nX=r.extra.length;
+ if(r.perfect){if(!q.practice){const n=award((q.hint?8:15)*L);q.fbc='ok';q.fb=`<b class="good">かんぺきな作図！</b> ${gain(n)}<br>実線・かくれ線${stage==='H3'?'・中心線':''}まで、正しく描けている。${takeUp()}`}
+  else{q.fbc='ok';q.fb='<b class="good">かんぺきな作図！</b> 練習でも正しく描けた。'}}
+ else{if(!q.practice)miss();q.fbc='ng';q.fb=`<b class="bad">おしい…</b> 一致度 ${r.acc}%。`+(nM?`抜けている線 ${nM}本。`:'')+(nX?`余計な線・ちがう線 ${nX}本。`:'')+(r.swap?`<br>そのうち ${r.swap}本は線の種類（実線・かくれ線・中心線）の取り違え。`:'')+'<br>上の図の赤い線が余計な線、下の正解の赤い線が抜けている線。左の立体の朱色の線が、抜けた線の正体だ。'}
+ render6();showFb()}
+
 function showFb(){if(innerWidth<760){const f=main.querySelector('.fb');if(f)requestAnimationFrame(()=>f.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}))}}
 /* ---------- 3D view plumbing ---------- */
-function curView(){return mode===1?Q1&&Q1.view:mode===2?Q2&&Q2.view:mode===3?Q3&&Q3.view:mode===5?Q5&&Q5.view:R4&&!R4.done&&R4.q&&R4.q.view}
+function curView(){return mode===1?Q1&&Q1.view:mode===2?Q2&&Q2.view:mode===3?Q3&&Q3.view:mode===5?Q5&&Q5.view:mode===6?Q6&&Q6.view:R4&&!R4.done&&R4.q&&R4.q.view}
 function redraw3D(){const v=curView();if(!v)return;
  if(mode===1)Q1.opts.forEach((o,i)=>{const el=main.querySelector(`[data-m="c${i}"]`);if(el)el.innerHTML=view3D(o.s,v)});
  const m=main.querySelector('[data-m="ed"]');if(m&&mode===2)m.innerHTML=ed2();
  const iso=main.querySelector('[data-m="iso"]');if(iso)iso.innerHTML=mode===3?iso3():iso4();
  const m5=main.querySelector('[data-m="m5"]');if(m5&&mode===5)m5.innerHTML=iso5();
+ const w6=main.querySelector('[data-m="w6"]');if(w6&&mode===6)w6.innerHTML=iso6();
  main.querySelectorAll('.cv').forEach(e=>e.innerHTML=cubeSVG(v));main.querySelectorAll('.dir').forEach(e=>e.innerHTML=dirLine(v))}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function animateTo(v,tg){const y0=v.yaw,p0=v.pitch,dy=normA(tg.yaw-y0),t0=performance.now(),T=RM?0:420;
@@ -761,7 +848,7 @@ let wiggled=false;
 function wiggle(){if(wiggled||RM)return;wiggled=true;const v=curView();if(!v)return;const y0=v.yaw,t0=performance.now()+350,T=1600;
  const step=now=>{const k=Math.max(0,Math.min(1,(now-t0)/T));v.yaw=normA(y0+28*Math.sin(k*Math.PI*2)*(1-k*0.3));redraw3D();if(k<1)requestAnimationFrame(step);else{v.yaw=y0;redraw3D()}};requestAnimationFrame(step)}
 /* ---------- shell ---------- */
-const MODES={1:{start:new1},2:{start:new2},3:{start:new3},4:{start:new4},5:{start:new5}};
+const MODES={1:{start:new1},2:{start:new2},3:{start:new3},4:{start:new4},5:{start:new5},6:{start:new6}};
 function start(){$('#stagebox').style.display=mode===2?'none':'flex';
  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',+b.dataset.mode===mode));
  document.querySelectorAll('[data-lv]').forEach(b=>b.classList.toggle('on',+b.dataset.lv===L));
@@ -786,6 +873,14 @@ document.addEventListener('click',e=>{const t=e.target;
  if(mode===2){const tl=t.closest('[data-tool]');if(tl){Q2.tool=tl.dataset.tool;return render2()}
   const b=t.closest('[data-b]');if(b){const k=b.dataset.b;if(k==='clear'&&!Q2.done&&!Q2.reveal)Q2.u.c.fill(0);if(k==='reveal'&&!Q2.done){Q2.reveal=true;miss()}return render2()}
   if(t.closest('[data-m="ed"] polygon'))return edit2(t,false)}
+ if(mode===6&&Q6){const tl=t.closest('[data-tool6]');if(tl){Q6.tool=tl.dataset.tool6;Q6.pending=null;return render6()}
+  const b6=t.closest('[data-b6]');if(b6){const k=b6.dataset.b6;
+   if(k==='undo'){const h=Q6.hist.pop();if(h){[Q6.lines,Q6.circles]=JSON.parse(h)}Q6.pending=null;return render6()}
+   if(k==='clear'){if(Q6.lines.length||Q6.circles.length)Q6.hist.push(JSON.stringify([Q6.lines,Q6.circles]));Q6.lines=[];Q6.circles=[];Q6.pending=null;return render6()}
+   if(k==='end'){Q6.pending=null;return redraw6()}
+   if(k==='grade')return finish6();
+   if(k==='redo'){Q6.graded=false;Q6.res=null;Q6.practice=true;Q6.lines=[];Q6.circles=[];Q6.hist=[];Q6.fb='';Q6.fbc='';return render6()}}
+  const dv=t.closest('#drawsvg');if(dv)return tap6(e,dv)}
  if(mode===5&&Q5){const b=t.closest('[data-b]');if(b&&b.dataset.b==='submit5')return submit5();if(b&&b.dataset.b==='judge5')return judge5();
   const tg=t.closest('[data-tg]');if(tg&&!Q5.submitted){const k=tg.dataset.tg;Q5.sel.has(k)?Q5.sel.delete(k):Q5.sel.add(k);return render5()}
   const sv=t.closest('#robosheet');if(sv)return tap5(e,sv)}
@@ -794,11 +889,11 @@ document.addEventListener('click',e=>{const t=e.target;
   if(mode===4){const a=t.closest('[data-a]');if(a)return ans4(a.dataset.a)}}
 });
 document.addEventListener('contextmenu',e=>{if(mode===2&&e.target.closest('[data-m="ed"] polygon')){e.preventDefault();edit2(e.target,true)}});
-document.addEventListener('input',e=>{if(e.target.id!=='al')return;const q=mode===3?Q3:R4&&R4.q;if(!q)return;q.alpha=+e.target.value/100;
- if(q.alpha>0&&!q.answered&&!q.hint){q.hint=true;const l=document.querySelector('.slab');if(l)l.textContent='透かす（ヒント使用：得点半分）'}
+document.addEventListener('input',e=>{if(e.target.id!=='al')return;const q=mode===3?Q3:mode===6?Q6:R4&&R4.q;if(!q)return;q.alpha=+e.target.value/100;
+ if(q.alpha>0&&!q.answered&&!q.graded&&!q.hint){q.hint=true;const l=document.querySelector('.slab');if(l)l.textContent='透かす（ヒント使用：得点半分）'}
  redraw3D()});
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){$('#ov').classList.remove('open');return}
+ if(e.key==='Escape'){$('#ov').classList.remove('open');if(mode===6&&Q6&&Q6.pending){Q6.pending=null;redraw6()}return}
  if($('#ov').classList.contains('open'))return;
  if($('#ts').classList.contains('open')){if(e.key==='Enter'){e.preventDefault();$('#ts').classList.remove('open');wiggle()}return}
  const tag=(e.target.tagName||'').toLowerCase();
