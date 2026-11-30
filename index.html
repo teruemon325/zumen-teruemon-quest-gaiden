@@ -134,6 +134,8 @@ circle.vline,circle.hline,circle.hl{fill:none}
 .ts-new{max-width:440px;margin:0 auto 14px;color:#dfe4f3}.ts-new summary{cursor:pointer;min-height:40px;line-height:40px;font-size:14px}.ts-new label{display:block;font-size:13px;margin:4px 0}
 .ts-menu button{font-family:var(--pix);font-size:20px;background:transparent;color:#fff;border:3px solid #fff;border-radius:10px;min-width:260px;min-height:52px}
 .ts-menu button:hover,.ts-menu button:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.ts-menu button.newgo{background:var(--gold);color:#0d1531;border-color:var(--gold)}.ts-menu button.newgo:hover,.ts-menu button.newgo:focus-visible{background:#fff;border-color:#fff;color:#0d1531}
+.ts-new .ts-nh{font-size:12px;color:#c6cde3;margin:6px 0 0}
 .ts small{display:block;color:#c6cde3;margin-top:18px;font-size:13px}
 .ts{overflow:auto;align-items:flex-start}.ts>div{margin:auto;padding:8px 0 24px}
 @media(max-width:600px){.ts{padding:14px 12px}.ts .t1{font-size:28px}.ts .t2{font-size:17px;margin-top:6px}.ts-art{width:min(260px,72vw);margin:12px auto}.ts-card{padding:10px 12px;margin-bottom:10px}.ts-hi{font-size:16px}.ts-menu{gap:8px}.ts-menu button{min-width:0;width:100%;font-size:18px}.ts-sub{gap:6px}.ts-sub button{flex:1 1 45%;min-width:0!important;font-size:14px!important;white-space:normal;line-height:1.3;padding:6px 8px}.ts-route{font-size:13px;margin-top:12px}}.ts-route{max-width:560px;margin:18px auto 0;padding:10px 14px;border:1px dashed #6b77a3;border-radius:10px;color:#dfe4f3;font-size:14px;line-height:1.7}.ts-route b{display:block;color:var(--gold);font-family:var(--pix);font-weight:400;font-size:15px;margin-bottom:2px}
@@ -1013,13 +1015,17 @@ function renderHome(){const box=$('#tsProf');const names=Object.keys(P.prof).sor
  const chips=others.length?`<div class="ts-others"><span>ほかの冒険者：</span>${others.map(n=>`<button class="chip" data-prof="${esc(n)}">${esc(n)}<small>${rankOf(P.prof[n].pts)}・Lv${lvOf(P.prof[n].pts)}</small></button>`).join('')}</div>`:'';
  if(P.cur){const p=P.prof[P.cur];
   box.innerHTML=`<div class="ts-card"><div class="ts-hi">おかえりなさい、<b>${esc(P.cur)}</b> さん</div><div class="ts-st">${rankOf(p.pts)}・レベル${lvOf(p.pts)}・けいけんち ${p.pts}</div></div>${chips}
-  <details class="ts-new"${homeNewOpen?' open':''}><summary>＋ 新しい冒険者で始める</summary><label for="nameIn">冒険者の名前</label><input id="nameIn" maxlength="12" placeholder="例：テルえもん" autocomplete="off"></details>`;
-  $('#startBtn').textContent=`▶ ${P.cur} で冒険をつづける`}
+  <details class="ts-new"${homeNewOpen?' open':''}><summary>＋ 新しい冒険者で始める</summary><label for="nameIn">冒険者の名前</label><input id="nameIn" maxlength="12" placeholder="例：テルえもん" autocomplete="off"><p class="ts-nh">名前を入れると、下のボタンが「新しく冒険をはじめる」に変わります。</p></details>`;
+  homeLabel()}
  else{box.innerHTML=`<div class="ts-card"><label for="nameIn" class="ts-hi">冒険者の名前を入力してください</label><input id="nameIn" maxlength="12" placeholder="例：テルえもん" autocomplete="off"><div class="ts-st">名前ごとに記録が保存されます（このブラウザの中だけ）。</div></div>${chips}`;
-  $('#startBtn').textContent='▶ ぼうけんをはじめる'}}
+  homeLabel()}}
+function homeLabel(){const b=$('#startBtn'),inp=$('#nameIn');if(!b)return;const dt=$('.ts-new'),nm=inp&&(!dt||dt.open)?inp.value.trim().slice(0,12):'';
+ b.classList.toggle('newgo',!!nm&&nm!==P.cur);
+ if(nm)b.textContent=P.prof[nm]?(nm===P.cur?`▶ ${nm} で冒険をつづける`:`▶ 「${nm}」に切り替えて冒険をつづける`):`▶ 「${nm}」で新しく冒険をはじめる`;
+ else b.textContent=P.cur?`▶ ${P.cur} で冒険をつづける`:'▶ ぼうけんをはじめる'}
 let homeNewOpen=false;
 function openHome(){homeNewOpen=false;renderHome();sndUI();if(SND.timer)bgmPlay('field');$('#ts').classList.add('open');setTimeout(()=>{try{($('#nameIn')&&!P.cur?$('#nameIn'):$('#startBtn')).focus()}catch(e){}},30)}
-function startFromHome(){const inp=$('#nameIn');let nm=inp&&(inp.offsetParent!==null)?inp.value.trim().slice(0,12):'';
+function startFromHome(){const inp=$('#nameIn'),dt=$('.ts-new');let nm=inp&&(!dt||dt.open)?inp.value.trim().slice(0,12):'';
  if(nm){if(!P.prof[nm])P.prof[nm]=newProf();P.cur=nm}else if(!P.cur){nm='ぼうけんしゃ';if(!P.prof[nm])P.prof[nm]=newProf();P.cur=nm}
  store=P.prof[P.cur];streak=0;save();updStats();$('#ts').classList.remove('open');se('start');bgmAuto();wiggle()}
 function bars(keys){const rows=keys.filter(k=>store.st[k]&&store.st[k].n).map(k=>{const e=store.st[k],p=pct(e);return `<div class="brow"><span class="bl">${CAT[k][0]}</span><div class="bb"><i style="width:${p}%" class="${p<60?'lo':p<80?'mid':'hi'}"></i></div><span class="bv">${p}%<small>（${e.ok}/${e.n}）</small></span></div>`});
@@ -1062,7 +1068,7 @@ document.addEventListener('click',e=>{const t=e.target;
  const sg=t.closest('[data-st]');if(sg){stage=sg.dataset.st;return start()}
  if(t.closest('#startBtn'))return startFromHome();
  const pf=t.closest('[data-prof]');if(pf){P.cur=pf.dataset.prof;store=P.prof[P.cur];streak=0;save();updStats();return renderHome()}
- if(t.closest('.ts-new summary')){homeNewOpen=!$('.ts-new').open;setTimeout(()=>{const i=$('#nameIn');if(i&&homeNewOpen)i.focus()},30);return}
+ if(t.closest('.ts-new summary')){homeNewOpen=!$('.ts-new').open;setTimeout(()=>{homeLabel();const i=$('#nameIn');if(i&&homeNewOpen)i.focus()},30);return}
  if(t.closest('#homeBtn'))return openHome();
  if(t.closest('#setBtn,[data-set]')){$('#sndov').classList.add('open');sndUI();vrUI();return}
  if(t.closest('#sndBtn')){const on=!(SND.cfg.bgm||SND.cfg.se);SND.cfg.bgm=on;SND.cfg.se=on;saveSnd();actx();if(on){bgmAuto();se('ok')}else bgmStop();sndUI();return}
@@ -1109,7 +1115,7 @@ document.addEventListener('click',e=>{const t=e.target;
   if(mode===4){if(t.closest('#ansb')){if(q.sel!=null)ans4(q.sel);return}const a=t.closest('[data-a]');if(a)return select(q,a.dataset.a)}}
 });
 document.addEventListener('contextmenu',e=>{if(mode===2&&e.target.closest('[data-m="ed"] polygon')){e.preventDefault();edit2(e.target,true)}});
-document.addEventListener('input',e=>{if(e.target.id==='sndVol'){SND.cfg.vol=+e.target.value/100;saveSnd();setVol();return}if(e.target.id!=='al')return;const q=mode===3?Q3:mode===6?Q6:R4&&R4.q;if(!q)return;q.alpha=+e.target.value/100;
+document.addEventListener('input',e=>{if(e.target.id==='nameIn'){homeLabel();return}if(e.target.id==='sndVol'){SND.cfg.vol=+e.target.value/100;saveSnd();setVol();return}if(e.target.id!=='al')return;const q=mode===3?Q3:mode===6?Q6:R4&&R4.q;if(!q)return;q.alpha=+e.target.value/100;
  if(q.alpha>0&&!q.answered&&!q.graded&&!q.hint){q.hint=true;const l=document.querySelector('.slab');if(l)l.textContent='透かす（ヒント使用：得点半分）'}
  redraw3D()});
 document.addEventListener('keydown',e=>{
