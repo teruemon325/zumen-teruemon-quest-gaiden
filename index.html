@@ -60,7 +60,7 @@ main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;
 .mini{display:flex;gap:4px;justify-content:flex-end}.mini button{min-height:36px;min-width:40px;padding:0 8px;font-size:15px}
 svg{display:block;width:100%;height:auto;margin:0 auto}
 .fb{margin:16px 3px 3px;padding:12px 16px;background:var(--navy);color:#fff;border:3px solid #f3f3f3;outline:3px solid var(--navy);border-radius:10px;font-family:var(--pix);font-size:16px;line-height:1.75;min-height:56px}
-.fb .good{color:var(--good);font-weight:400}.fb .bad{color:var(--bad);font-weight:400}.fb .up{color:var(--gold)}
+.fb .good{color:var(--good);font-weight:400}.fb .bad{color:var(--bad);font-weight:400}.fb .up{color:var(--gold)}.fb .brk{color:#c6cde3}
 button.pri{background:var(--navy);color:#fff;border:2px solid var(--navy);font-family:var(--pix)}button.pri:hover{border-color:var(--gold)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .slab{font-size:14px;color:var(--mute)}
@@ -187,7 +187,7 @@ button,[data-ch],.vcf{touch-action:manipulation}
  .vhead{gap:8px;align-items:flex-start}.vcube{width:104px}.pad{grid-template-columns:repeat(3,32px);grid-template-rows:repeat(3,32px)}.pad button{width:32px;height:32px}}
 </style></head><body>
 <header><div class="hero-in"><div><div class="topbtns"><button id="homeBtn" class="homeb" aria-label="ホーム画面に戻る">◀ ホームへ戻る</button><button id="setBtn" class="setb" aria-label="設定（音・操作）">⚙ 設定</button></div><h1><span class="t1">テルえもんクエスト外伝</span><span class="t2">〜図面と立体をつなぐ者〜</span></h1><p class="sub">三面図から立体を、立体から三面図を。かくれ線まで読み解き、図面と立体をつなぐ者をめざす冒険。</p></div>
-<div class="win status" aria-label="ステータス"><span class="nm" id="s-name"></span><div class="sbtns"><button id="recBtn">記録</button><button id="help">手引き</button><button id="sndBtn" aria-label="音のオン・オフ" title="音のオン・オフ">♪×</button></div><span class="rk" id="s-rank">見習い製図士</span><span>レベル</span><b id="s-lv">1</b><span>経験値</span><b id="s-pts">0</b><span>コンボ</span><b id="s-streak">0</b><div class="expbar"><i id="s-bar"></i></div><small id="s-next">次の称号まで 100</small></div></div></header>
+<div class="win status" aria-label="ステータス"><span class="nm" id="s-name"></span><div class="sbtns"><button id="recBtn">記録</button><button id="help">手引き</button><button id="sndBtn" aria-label="音のオン・オフ" title="音のオン・オフ">♪×</button></div><span class="rk" id="s-rank">見習い製図士</span><span>レベル</span><b id="s-lv">1</b><span>経験値</span><b id="s-pts">0</b><span>連続正解</span><b id="s-streak">0</b><div class="expbar"><i id="s-bar"></i></div><small id="s-next">次の称号まで 100</small></div></div></header>
 <div class="bar"><nav aria-label="ダンジョン"><button data-mode="1">立体当ての森<small>立体当て 2D→3D</small></button><button data-mode="2">ブロックの塔<small>組み立て 2D→3D</small></button><button data-mode="3">かくれ線の迷宮<small>図選び 3D→2D</small></button><button data-mode="4">破線の闘技場<small>実線？破線？バトル</small></button><button data-mode="5">検図の砦<small>AIの図面・モデルを検図</small></button><button data-mode="6">作図の工房<small>自分で描く 3D→2D</small></button></nav>
 <div class="ctl"><div class="seg" role="group" aria-label="難しさ">難しさ <button data-lv="1">★</button><button data-lv="2">★★</button><button data-lv="3">★★★</button></div>
 <div class="seg" id="stagebox" role="group" aria-label="ステージ">ステージ <button data-st="H1">1 奥の段差・溝</button><button data-st="H2">2 裏側・下側も</button><button data-st="H3">3 穴と中心線</button><button data-st="H4">4 斜面</button></div></div></div>
@@ -225,7 +225,7 @@ button,[data-ch],.vcf{touch-action:manipulation}
 <li><b>かくれ線の迷宮（図選び）</b>：立体を見て、矢印の方向から見た図を選びます。図を押して選び、「回答する」で決定します。不正解の選択肢は「かくれ線の省略」「実線で描いてしまう」「別の形」です。</li>
 <li><b>破線の闘技場（実線？破線？）</b>：図の中の朱色の線が「実線・かくれ線・描かない」（ステージ3では「中心線」も）のどれかを選び、「こうげき」ボタンで決定して、破線のモンスターと戦います。正解でモンスターに1ダメージ（HP7）、不正解で自分が1ダメージ（HP4）。キーボードの数字キーで選んでEnterでも答えられます。</li><li><b>検図の砦（AIの図面・モデルを検図）</b>：ロボ製図士が自動で作った成果物を、人の目でチェックします。「図面チェック」では、3Dモデルから描かれた三面図の間違い（線の抜け・余計な線・線の種類の間違い・形のずれ）をタップして見つけ、「検図完了」で提出します。間違いは0〜2か所で、ない場合もあります。「モデルチェック」では、図面から作られた3Dモデルを回して確かめ、図面と合わない図を選んで判定します。</li><li><b>作図の工房（自分で描く）</b>：立体を見て、矢印の方向から見た図を方眼に自分で描きます。方眼の点を順にタップすると線がつながり、同じ点をもう一度タップするか「線を区切る」で終わります。線の種類（実線・かくれ線、ステージ3では中心線と穴の円）を切り替えて描き、「採点する」で正解と比べます。抜けている線・余計な線・種類の違う線が赤で示され、同じお題で描き直して練習することもできます。</li></ul>
 <h3>難しさとステージ</h3><ul><li>★：3×2×2、★★：4×3×2、★★★：4×3×3 のブロック。</li><li>ステージ1 奥の段差・溝：正面図を中心に出題。ステージ2 裏側・下側も：平面図・右側面図も出題。</li><li>ステージ3 穴と中心線：貫通穴（通し穴）と止まり穴が入ります。穴は横から見るとかくれ線、正面から見ると円になり、中心線を描きます。<b>このゲームの止まり穴は平底として描いています</b>（実際のドリル穴は先端が円すい形で、図面では一般に120°の線で描きます）。</li><li>ステージ4 斜面：斜めに削った面が入ります。斜面は、ある図では斜めの線に、別の図では帯（2本の線）に見えます。</li><li>ステージはブロックの塔以外のダンジョンで選べます。</li></ul>
-<h3>経験値と称号</h3><ul><li>正解すると難しさに応じた経験値が入り、コンボ（連続正解）でボーナスがつきます。「透かす」ヒントを使うと半分になります。50ごとにレベルが上がります。</li><li>称号：見習い製図士 → 図面戦士（100）→ 投影の騎士（300）→ 立体の賢者（700）→ 図面と立体をつなぐ者（1200）。記録はこのブラウザに保存されます。</li></ul>
+<h3>経験値と称号</h3><ul><li><b>称号</b>は、経験値がたまると上がっていく冒険者としての呼び名です。</li><li>正解すると難しさに応じた経験値が入ります。<b>連続正解</b>（続けて正解した回数）が増えるほど、経験値にボーナスがつきます（1回につき＋2、最大＋10）。間違えると連続正解は0に戻ります。「透かす」ヒントを使うと半分になります。50ごとにレベルが上がります。</li><li>称号：見習い製図士 → 図面戦士（100）→ 投影の騎士（300）→ 立体の賢者（700）→ 図面と立体をつなぐ者（1200）。記録はこのブラウザに保存されます。</li></ul>
 <h3>コツ</h3><p>答えたあとは、立体に朱色で「線の正体」の稜線が表示されます。間違えた問題ほど、立体を回して確かめるのが上達の近道です。</p>
 <h3>音</h3><ul><li>最初は音なしです。ゲーム中は上の「♪」ボタン、ホームでは「♪ 音」ボタンで、音をまとめてオン・オフできます。BGMと効果音を別々に切り替えたり音量を変えたりするのは、左上の「⚙ 設定」からです。</li><li>音楽・効果音はすべて、このゲームのためにプログラムで作ったオリジナルです。</li></ul>
 <h3>冒険者と記録</h3><ul><li>ホームで冒険者の名前を入力すると、名前ごとに記録（経験値・称号・正解率）が保存されます。共用パソコンでも、自分の名前を選べば自分の記録の続きから遊べます。</li><li>ゲーム画面の左上の「◀ ホームへ戻る」ボタンで、いつでもホームに戻れます。冒険者の切り替えもホームから行います。</li><li>「記録」ボタンで、ダンジョン別・ステージ別・図の向き別・線の種類別の正解率と、<b>苦手な分野</b>（アドバイスと練習先つき）が見られます。</li><li>記録のリセット・名前の変更・冒険者の削除は「冒険の記録」の画面の下にあります。記録はこのブラウザの中だけに保存され、外部には送られません。</li></ul><button id="helpRec">冒険の記録をひらく</button>
@@ -505,13 +505,15 @@ function updStats(){const p=store.pts;$('#s-name').textContent=P.cur||'（名前
  const i=RANKS.findIndex(r=>r[0]>p);if(i<0){$('#s-bar').style.width='100%';$('#s-next').textContent='最高の称号にたどり着いた！'}
  else{const a=RANKS[i-1][0],b=RANKS[i][0];$('#s-bar').style.width=Math.round((p-a)/(b-a)*100)+'%';$('#s-next').textContent=`次の称号まで あと ${b-p}`}}
 let upMsg='';
-function award(base,sfx='ok'){se(sfx);const p0=store.pts,n=base+Math.min(streak,5)*2;store.pts+=n;streak++;store.best=Math.max(store.best,streak);save();updStats();
+let lastBonus=0,brokeMsg='';
+const STRK=n=>n>=5?'止まらない！ 図面と立体が見えてきた！':n>=4?'快進撃だ！':'勢いに乗ってきた！';
+function award(base,sfx='ok'){se(sfx);const p0=store.pts;lastBonus=Math.min(streak,5)*2;const n=base+lastBonus;store.pts+=n;streak++;store.best=Math.max(store.best,streak);save();updStats();
  upMsg='';if(lvOf(store.pts)>lvOf(p0))upMsg+=`<br><span class="up">レベルが ${lvOf(store.pts)} にあがった！</span>`;
  if(upMsg&&SND.cfg.se)setTimeout(()=>se('lvup'),380);
  if(rankOf(store.pts)!==rankOf(p0))upMsg+=`<br><span class="up">称号「${rankOf(store.pts)}」を手に入れた！</span>`;return n}
-const gain=n=>`${n}の経験値を手に入れた！`;
+const gain=n=>`${n}の経験値を手に入れた！`+(streak>=2?`<br><span class="up">${streak}連続正解！ ${STRK(streak)}</span>（連続正解ボーナス＋${lastBonus}）`:'');
 const takeUp=()=>{const m=upMsg;upMsg='';return m};
-function miss(sfx='ng'){se(sfx);streak=0;updStats()}
+function miss(sfx='ng'){se(sfx);brokeMsg=streak>=2?`<br><span class="brk">${streak}連続正解が途切れた…。もう一度、勢いを取り戻そう。</span>`:'';streak=0;updStats()}
 function rec(key,ok){const st=store.st;const e=st[key]||(st[key]={n:0,ok:0});e.n++;if(ok)e.ok++}
 function recQ(keys,ok){for(const k of keys)rec(k,ok);store.plays=(store.plays||0)+1;store.hist.unshift({d:Date.now(),m:mode,s:stage,L,ok:!!ok});if(store.hist.length>30)store.hist.length=30;save()}
 const AB='ABCD';
@@ -604,7 +606,7 @@ let VR=true;try{VR=localStorage.getItem('zumen-lab-vrot')!=='0'}catch(_){}
 function vrUI(){document.body.classList.toggle('novrot',!VR);document.querySelectorAll('[data-vrot]').forEach(b=>{b.classList.toggle('on',VR);b.setAttribute('aria-pressed',VR);b.textContent='立体の上下回転（スマホ・タブレット）：'+(VR?'オン':'オフ')})}
 const viewerHTML=(m,svg,v)=>`<div class="viewer" tabindex="0" aria-label="立体ビュー。ドラッグか矢印キーで回転"><div class="vw-main" data-m="${m}">${svg}</div>${rotHint}<div class="vcube">${cubeHTML(v)}</div></div><p class="dir">${dirLine(v)}</p><p class="hint"><span class="m">ドラッグで自由に回転。</span><span class="t">立体を上下左右どの方向になぞっても回ります。画面のスクロールは、立体の外をなぞります。</span><span class="tn">横になぞると回転、縦になぞると画面がスクロール。</span>十字ボタン（▲▼◀▶）を押すと、その方向へ回り込んで見られます。キューブの面を押すとその向きに、真ん中の「等角」で最初の向きに戻ります。</p>`;
 const titleBlock=n=>`<div class="title-block"><span>テルえもんクエスト外伝</span><span>No.${n}</span><span>第三角法</span><span>${'★'.repeat(L)}</span></div>`;
-const fbBox=(q,def)=>`<div class="fb ${q.fbc||''}" role="status">${q.fb||def}</div>`;
+const fbBox=(q,def)=>{if(q.fbc==='ng'&&q.brk===undefined){q.brk=brokeMsg;brokeMsg=''}return `<div class="fb ${q.fbc||''}" role="status">${q.fb||def}${q.fb&&q.fbc==='ng'?q.brk||'':''}</div>`};
 const ansTxt=q=>mode===4?(q.sel==null?'線の種類を選んでから攻撃しよう':'▶ 「'+A4all.find(a=>a[0]===q.sel)[1]+'」でこうげき！'):(q.sel==null?(mode===1?'立体':'図')+'を選んでから回答してね':'▶ '+AB[q.sel]+' で回答する');
 const ansBtn=q=>q.answered?'':`<div class="row ansrow"><button class="pri ansb" id="ansb"${q.sel==null?' disabled':''}>${ansTxt(q)}</button></div>`;
 function selUI(q){document.querySelectorAll('.ch-grid .ch').forEach((c,i)=>{c.classList.toggle('sel',q.sel===i);const pb=c.querySelector('.pickb');if(pb){pb.classList.toggle('on',q.sel===i);pb.textContent=q.sel===i?'✓ '+AB[i]+' を選択中':AB[i]+' を選ぶ';pb.setAttribute('aria-pressed',q.sel===i)}else c.setAttribute('aria-pressed',q.sel===i)});
@@ -728,7 +730,7 @@ function battleHead(hit){const r=R4;return `<div class="battle"><div class="mon$
 function render4(hit){const r=R4;
  if(r.done){const win=r.ehp<=0,lose=r.php<=0;
   main.innerHTML=`<section class="card sheet result">${battleHead(false)}<p class="big">${win?`${r.mon.name}をたおした！`:lose?'ちからつきた…':'時間切れ…'}</p>
-  <div class="fb">${win?`<b class="good">しょうり！</b> 戦いのボーナスとして ${gain(r.bonus)}${r.up||''}`:'<b class="bad">まけてしまった…</b> でも、まちがえた線こそ成長のたね。立体を回して奥の稜線を探してみよう。'}<br>${r.score}問正解・${r.sec}秒の戦いだった。</div>${nextBtn('もう一度たたかう')}</section>
+  <div class="fb">${win?`<b class="good">しょうり！</b> 戦いのボーナスとして ${r.bonus}の経験値を手に入れた！${r.up||''}`:'<b class="bad">まけてしまった…</b> でも、まちがえた線こそ成長のたね。立体を回して奥の稜線を探してみよう。'}<br>${r.score}問正解・${r.sec}秒の戦いだった。</div>${nextBtn('もう一度たたかう')}</section>
   <section class="card"><p class="cap"><span>線の見分け方（ひっさつの心得）</span></p><ul class="tips"><li>見えている稜線 → 太い実線</li><li>手前の形に隠れた稜線や穴の輪郭 → 細い破線（かくれ線）</li><li>穴の中心 → 細い一点鎖線（中心線）</li><li>重なったら 実線 → かくれ線 → 中心線 の順に優先</li><li>面が平らにつながる所には線を描かない</li></ul></section>`;return}
  const q=r.q,A=A4();
  main.innerHTML=`<section class="card sheet"><p class="cap"><span>${r.i}ターン目</span><span>${stgLabel()}</span></p>
@@ -1037,7 +1039,7 @@ function renderRec(){const el=$('#recBody');if(!P.cur){el.innerHTML='<p>まだ�
  const p=store,tot=Object.keys(DN).reduce((a,m)=>a+((p.st['m'+m]||{}).n||0),0),ok=Object.keys(DN).reduce((a,m)=>a+((p.st['m'+m]||{}).ok||0),0);
  const W=weak();const mis=Object.keys(MIS).filter(k=>p.st[k]).map(k=>`<li>${MIS[k]}：${p.st[k].n}回</li>`).join('');
  el.innerHTML=`<div class="rec-top"><div><div class="rec-name">${esc(P.cur)}</div><div class="rec-rank">${rankOf(p.pts)}</div></div>
-  <div class="rec-nums"><div><b>${lvOf(p.pts)}</b>レベル</div><div><b>${p.pts}</b>経験値</div><div><b>${tot}</b>挑戦</div><div><b>${tot?Math.round(ok/tot*100):0}%</b>正解率</div><div><b>${p.best||0}</b>最高コンボ</div></div></div>
+  <div class="rec-nums"><div><b>${lvOf(p.pts)}</b>レベル</div><div><b>${p.pts}</b>経験値</div><div><b>${tot}</b>挑戦</div><div><b>${tot?Math.round(ok/tot*100):0}%</b>正解率</div><div><b>${p.best||0}</b>最高連続正解</div></div></div>
  <h3>苦手な分野</h3>${W.weak.length?W.weak.map((w,i)=>`<div class="weak"><div class="wh"><b>${i+1}. ${CAT[w.k][0]}</b><span>${Math.round(w.p*100)}%（${p.st[w.k].ok}/${w.n}）</span></div><p>${CAT[w.k][1]}</p><button data-go="${CAT[w.k][2]},${CAT[w.k][3]||''}">▶ ${DN[CAT[w.k][2]]}${CAT[w.k][3]?'（'+STG[CAT[w.k][3]]+'）':''}で練習する</button></div>`).join(''):`<p class="hint">${tot<10?'まだ記録が少ないため、苦手な分野はわかりません。いろいろなダンジョンで遊ぶと、ここに表示されます（同じ分野を4回以上挑戦すると判定します）。':'目立った苦手はありません。難しさやステージを上げてみましょう。'}</p>`}
  ${W.strong.length?`<h3>得意な分野</h3><ul class="tips">${W.strong.map(s=>`<li>${CAT[s.k][0]}（${Math.round(s.p*100)}%）</li>`).join('')}</ul>`:''}
  <h3>ダンジョン別の正解率</h3>${bars(['m1','m2','m3','m4','m5','m6'])}
