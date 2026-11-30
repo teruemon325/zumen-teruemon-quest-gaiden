@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1531"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="テルえもんクエスト外伝">
 <title>テルえもんクエスト外伝 〜図面と立体をつなぐ者〜</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=DotGothic16&display=swap" rel="stylesheet">
@@ -15,6 +16,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
 header{background:var(--navy);color:#fff;margin-bottom:14px}
 .hero-in{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:20px max(4vw,16px) 18px;max-width:1240px;margin:0 auto}
+.hero-in>div:first-child{flex:1 1 340px}.status{flex:none}
 h1{margin:0;font-family:var(--pix);font-weight:400;line-height:1.1}
 h1 .t1{display:block;font-size:clamp(28px,4.2vw,44px);letter-spacing:.04em}
 h1 .t2{display:block;font-size:clamp(17px,2.2vw,24px);color:var(--gold);margin-top:6px}
@@ -31,7 +33,7 @@ button:hover{border-color:var(--mute)}button:focus-visible,input:focus-visible,[
 button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .okb{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.ngb{background:var(--accbg);border-color:var(--acc);color:var(--acc)}
 .bar{max-width:1240px;margin:0 auto;padding:4px max(4vw,16px)}
-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}nav button{flex:none;font-family:var(--pix)}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:4px}nav button{flex:none;font-family:var(--pix)}
 nav small{color:inherit;opacity:.75;margin-left:6px;font-size:12px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:14px;color:var(--mute);padding:6px 0 12px}
 .seg{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.seg button{min-width:44px;padding:0 10px}
@@ -66,12 +68,19 @@ button.pri{background:var(--navy);color:#fff;border:2px solid var(--navy);font-f
 .edit polygon{cursor:pointer}.edit polygon:hover{fill:#f5c3b9}
 .viewer{position:relative;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:8px}.viewer:active{cursor:grabbing}
 .viewer>.vw-main svg{max-height:400px}.card3d svg{max-height:200px}.ch .viewer{cursor:grab}
-.vcube{position:absolute;right:0;top:0;width:92px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.vcube{position:absolute;right:0;top:0;width:112px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .vcube.inl{position:static;flex:none}
 .cv{width:84px;cursor:grab;touch-action:none}
 .vcf polygon{fill:var(--paper);stroke:var(--mute);stroke-width:1;cursor:pointer}.vcf text{fill:var(--ink);pointer-events:none;font-weight:700}
 .vcf:hover polygon{fill:var(--accbg);stroke:var(--acc)}.vcf.cur polygon{fill:var(--accbg)}
 .home{min-height:32px;font-size:12px;padding:0 8px}
+.pad{display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(3,34px);gap:3px;margin-top:2px}.pad button{min-height:0;min-width:0;width:34px;height:34px;padding:0;font-size:14px;line-height:1}.pad .padc{font-size:11px;font-family:var(--pix)}
+.rot-hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:var(--navy);color:#fff;font-family:var(--pix);font-size:13px;padding:4px 12px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.did-rotate .rot-hint{display:none}
+.rot-hint .t,.hint .t{display:none}
+@media(pointer:coarse){.rot-hint .m,.hint .m{display:none}.rot-hint .t,.hint .t{display:inline}.viewer{touch-action:pan-y}}
+.pickb{width:100%;margin-top:6px;font-family:var(--pix);font-size:16px}.pickb:disabled{color:var(--mute);cursor:default}
+.ch{cursor:default}
 .dir{font-size:15px;margin:6px 0 0;color:var(--mute)}.dir b{color:var(--acc)}
 .hint{font-size:13px;color:var(--mute);margin:2px 0 0}
 .vhead{display:flex;gap:12px;align-items:center;margin-bottom:10px}
@@ -93,7 +102,7 @@ button.pri{background:var(--navy);color:#fff;border:2px solid var(--navy);font-f
 .ts{position:fixed;inset:0;z-index:20;background:var(--navy);color:#fff;display:none;align-items:center;justify-content:center;padding:20px;text-align:center}
 .ts.open{display:flex}.ts h2{font-family:var(--pix);font-weight:400;margin:0;line-height:1.15}
 .ts .t1{display:block;font-size:clamp(30px,7vw,60px);letter-spacing:.05em}.ts .t2{display:block;color:var(--gold);font-size:clamp(18px,3.4vw,30px);margin-top:10px}
-.ts-art{width:min(300px,70vw);margin:22px auto}.ts-art .a1{fill:none;stroke:#fff;stroke-width:3}.ts-art .a2{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:6 5}.ts-art .a3{fill:var(--gold)}
+.ts-art{width:min(360px,82vw);margin:24px auto}.ts-art .a0{fill:var(--navy);stroke:var(--navy);stroke-width:0.6;stroke-linejoin:round}.ts-art .a1{fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round}.ts-art .a2{fill:none;stroke:#fff;stroke-width:1.6;stroke-dasharray:5 4}.ts-art .a3{fill:var(--gold)}
 .ts-menu{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:8px}
 .ts-menu button{font-family:var(--pix);font-size:20px;background:transparent;color:#fff;border:3px solid #fff;border-radius:10px;min-width:260px;min-height:52px}
 .ts-menu button:hover,.ts-menu button:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
@@ -106,7 +115,22 @@ button.pri{background:var(--navy);color:#fff;border:2px solid var(--navy);font-f
 .mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 footer{font-size:13px;color:var(--mute);padding:0 max(4vw,16px) 28px;max-width:1240px;margin:0 auto}
 input[type=range]{accent-color:var(--acc);min-height:32px}
-@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.stats{margin-left:0}.ans button{font-size:15px}}
+button,[data-ch],.vcf{touch-action:manipulation}
+.viewer,.cv{-webkit-touch-callout:none}
+.ch .viewer{touch-action:pan-y}
+@media(hover:none){.kbd{display:none}}
+@media(max-width:1000px){nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}nav button{white-space:normal;line-height:1.3;padding:6px 8px;font-size:15px}nav small{display:block;margin:2px 0 0;font-size:11px}}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.ans button{font-size:15px}.viewer>.vw-main svg{max-height:310px}.card3d svg{max-height:150px}}
+@media(max-width:600px){.hero-in{padding:14px 14px 12px;gap:10px}.sub{display:none}
+ .status{margin-left:0;width:100%;min-width:0;grid-template-columns:auto auto auto auto auto auto;gap:2px 8px;font-size:13px;padding:8px 12px;align-items:center}
+ .status .rk{font-size:14px;grid-column:1/4}.status button{grid-column:4/7;grid-row:1;margin:0;min-height:30px;font-size:12px;padding:0 6px}
+ .status small{display:none}.expbar{margin-top:4px}
+ nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ h1 .t1{font-size:26px}h1 .t2{font-size:16px;margin-top:4px}
+ main{padding:0 10px 16px;gap:12px}.card{padding:12px}.bar{padding:4px 10px}
+ .ch-grid{gap:8px}.ch .tag{font-size:16px}.fb{font-size:15px;padding:10px 12px}
+ .vcube{width:76px}.cv{width:70px}.home{font-size:11px;min-height:30px;padding:0 6px}
+ .vhead{gap:8px;align-items:flex-start}.vcube{width:104px}.pad{grid-template-columns:repeat(3,32px);grid-template-rows:repeat(3,32px)}.pad button{width:32px;height:32px}}
 </style></head><body>
 <header><div class="hero-in"><div><h1><span class="t1">テルえもんクエスト外伝</span><span class="t2">〜図面と立体をつなぐ者〜</span></h1><p class="sub">三面図から立体を、立体から三面図を。かくれ線まで読み解き、図面と立体をつなぐ者をめざす冒険。</p></div>
 <div class="win status" aria-label="ステータス"><span class="rk" id="s-rank">見習い製図士</span><span>レベル</span><b id="s-lv">1</b><span>けいけんち</span><b id="s-pts">0</b><span>コンボ</span><b id="s-streak">0</b><div class="expbar"><i id="s-bar"></i></div><small id="s-next">次の称号まで 100</small><button id="help">冒険の手引き</button></div></div></header>
@@ -116,13 +140,13 @@ input[type=range]{accent-color:var(--acc);min-height:32px}
 <main id="main"></main>
 <footer>テルえもんクエスト外伝 〜図面と立体をつなぐ者〜　学習用の試作版です。線の種類は JIS B 0001（機械製図）の考え方を、学習用に簡略化して表しています。問題はブロックの組み合わせから自動で作っています。</footer>
 <div class="ts open" id="ts" role="dialog" aria-modal="true" aria-labelledby="tst"><div><h2 id="tst"><span class="t1">テルえもんクエスト外伝</span><span class="t2">〜図面と立体をつなぐ者〜</span></h2>
-<svg class="ts-art" viewBox="0 0 300 150" aria-hidden="true"><rect class="a1" x="14" y="62" width="66" height="44"/><rect class="a1" x="14" y="14" width="66" height="36"/><rect class="a1" x="92" y="62" width="44" height="44"/><line class="a2" x1="14" y1="84" x2="80" y2="84"/><line class="a2" x1="114" y1="62" x2="114" y2="106"/>
-<path class="a3" d="M156 82 h14 v-8 l14 12 -14 12 v-8 h-14z"/><polygon class="a1" points="240,30 282,52 240,74 198,52"/><polygon class="a1" points="198,52 240,74 240,120 198,98"/><polygon class="a1" points="240,74 282,52 282,98 240,120"/><line class="a2" x1="240" y1="74" x2="240" y2="30"/></svg>
+<svg class="ts-art" viewBox="0 40 325 128" aria-hidden="true"><line class="a2" x1="32" y1="136" x2="56" y2="136"/><line class="a2" x1="32" y1="136" x2="32" y2="112"/><line class="a2" x1="56" y1="136" x2="56" y2="112"/><line class="a2" x1="120" y1="136" x2="144" y2="136"/><line class="a2" x1="120" y1="136" x2="120" y2="112"/><line class="a1" x1="8" y1="96" x2="80" y2="96"/><line class="a1" x1="8" y1="48" x2="80" y2="48"/><line class="a1" x1="32" y1="72" x2="56" y2="72"/><line class="a1" x1="8" y1="96" x2="8" y2="48"/><line class="a1" x1="80" y1="96" x2="80" y2="48"/><line class="a1" x1="32" y1="72" x2="32" y2="48"/><line class="a1" x1="56" y1="72" x2="56" y2="48"/><line class="a1" x1="8" y1="160" x2="80" y2="160"/><line class="a1" x1="8" y1="112" x2="80" y2="112"/><line class="a1" x1="8" y1="160" x2="8" y2="112"/><line class="a1" x1="80" y1="160" x2="80" y2="112"/><line class="a1" x1="96" y1="160" x2="144" y2="160"/><line class="a1" x1="96" y1="112" x2="144" y2="112"/><line class="a1" x1="96" y1="160" x2="96" y2="112"/><line class="a1" x1="144" y1="160" x2="144" y2="112"/><path class="a3" d="M160 133 h16 v-8 l16 13 -16 13 v-8 h-16z"/><g transform="translate(258.3 104)"><polygon class="a0" points="-58.3,20.2 -35,33.7 -35,6.7 -58.3,-6.7"/><line class="a1" x1="-58.3" y1="20.2" x2="-35" y2="33.7"/><line class="a1" x1="-58.3" y1="-6.7" x2="-58.3" y2="20.2"/><polygon class="a0" points="-11.7,-6.7 11.7,6.7 35,-6.7 11.7,-20.2"/><line class="a1" x1="-11.7" y1="-6.7" x2="11.7" y2="6.7"/><line class="a1" x1="11.7" y1="6.7" x2="35" y2="-6.7"/><line class="a1" x1="35" y1="-6.7" x2="11.7" y2="-20.2"/><line class="a1" x1="11.7" y1="-20.2" x2="-11.7" y2="-6.7"/><polygon class="a0" points="-35,-47.1 -11.7,-33.7 11.7,-47.1 -11.7,-60.6"/><line class="a1" x1="-11.7" y1="-33.7" x2="11.7" y2="-47.1"/><line class="a1" x1="11.7" y1="-47.1" x2="-11.7" y2="-60.6"/><line class="a1" x1="-11.7" y1="-60.6" x2="-35" y2="-47.1"/><polygon class="a0" points="-11.7,-6.7 11.7,-20.2 11.7,-47.1 -11.7,-33.7"/><line class="a1" x1="-11.7" y1="-6.7" x2="11.7" y2="-20.2"/><line class="a1" x1="11.7" y1="-20.2" x2="11.7" y2="-47.1"/><line class="a1" x1="11.7" y1="-47.1" x2="-11.7" y2="-33.7"/><line class="a1" x1="-11.7" y1="-33.7" x2="-11.7" y2="-6.7"/><polygon class="a0" points="-35,33.7 -11.7,47.1 -11.7,20.2 -35,6.7"/><line class="a1" x1="-35" y1="33.7" x2="-11.7" y2="47.1"/><polygon class="a0" points="35,47.1 58.3,33.7 58.3,6.7 35,20.2"/><line class="a1" x1="35" y1="47.1" x2="58.3" y2="33.7"/><line class="a1" x1="58.3" y1="33.7" x2="58.3" y2="6.7"/><polygon class="a0" points="-58.3,-33.7 -35,-20.2 -11.7,-33.7 -35,-47.1"/><line class="a1" x1="-58.3" y1="-33.7" x2="-35" y2="-20.2"/><line class="a1" x1="-35" y1="-47.1" x2="-58.3" y2="-33.7"/><polygon class="a0" points="-58.3,-6.7 -35,6.7 -35,-20.2 -58.3,-33.7"/><line class="a1" x1="-35" y1="-20.2" x2="-58.3" y2="-33.7"/><line class="a1" x1="-58.3" y1="-33.7" x2="-58.3" y2="-6.7"/><polygon class="a0" points="-11.7,47.1 11.7,60.6 11.7,33.7 -11.7,20.2"/><line class="a1" x1="-11.7" y1="47.1" x2="11.7" y2="60.6"/><line class="a1" x1="11.7" y1="60.6" x2="11.7" y2="33.7"/><polygon class="a0" points="11.7,60.6 35,47.1 35,20.2 11.7,33.7"/><line class="a1" x1="11.7" y1="60.6" x2="35" y2="47.1"/><line class="a1" x1="11.7" y1="33.7" x2="11.7" y2="60.6"/><polygon class="a0" points="-35,-20.2 -11.7,-6.7 11.7,-20.2 -11.7,-33.7"/><line class="a1" x1="-35" y1="-20.2" x2="-11.7" y2="-6.7"/><line class="a1" x1="11.7" y1="-20.2" x2="-11.7" y2="-33.7"/><polygon class="a0" points="-35,6.7 -11.7,20.2 -11.7,-6.7 -35,-20.2"/><line class="a1" x1="-11.7" y1="-6.7" x2="-35" y2="-20.2"/><polygon class="a0" points="11.7,-20.2 35,-6.7 58.3,-20.2 35,-33.7"/><line class="a1" x1="35" y1="-6.7" x2="58.3" y2="-20.2"/><line class="a1" x1="58.3" y1="-20.2" x2="35" y2="-33.7"/><line class="a1" x1="35" y1="-33.7" x2="11.7" y2="-20.2"/><polygon class="a0" points="35,20.2 58.3,6.7 58.3,-20.2 35,-6.7"/><line class="a1" x1="58.3" y1="6.7" x2="58.3" y2="-20.2"/><line class="a1" x1="58.3" y1="-20.2" x2="35" y2="-6.7"/><polygon class="a0" points="-11.7,-6.7 11.7,6.7 35,-6.7 11.7,-20.2"/><line class="a1" x1="-11.7" y1="-6.7" x2="11.7" y2="6.7"/><line class="a1" x1="11.7" y1="6.7" x2="35" y2="-6.7"/><polygon class="a0" points="-11.7,20.2 11.7,33.7 11.7,6.7 -11.7,-6.7"/><line class="a1" x1="11.7" y1="33.7" x2="11.7" y2="6.7"/><line class="a1" x1="11.7" y1="6.7" x2="-11.7" y2="-6.7"/><polygon class="a0" points="11.7,33.7 35,20.2 35,-6.7 11.7,6.7"/><line class="a1" x1="35" y1="-6.7" x2="11.7" y2="6.7"/><line class="a1" x1="11.7" y1="6.7" x2="11.7" y2="33.7"/></g></svg>
 <div class="ts-menu"><button id="startBtn">▶ ぼうけんをはじめる</button><button id="tsHelp">冒険の手引き</button></div><small>Enterキーでもはじまります</small></div></div>
 <div class="overlay" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="manual"><div class="mhead"><h2 id="mt">冒険の手引き</h2><button id="close">閉じる</button></div>
 <p>図面（2D）と立体（3D）を行き来する力と、かくれ線を読み書きする力を鍛える冒険です。4つのダンジョンで経験を積み、最後の称号「図面と立体をつなぐ者」をめざしましょう。</p>
 <h3>図面の決まりごと</h3><ul><li><b>第三角法</b>：正面図の上に平面図（上から見た図）、右に右側面図（右から見た図）を置きます。</li><li><b>太い実線</b>：その方向から見えている稜線（外形線）。</li><li><b>細い破線</b>：手前の形に隠れて見えない稜線（かくれ線）。</li><li>実線とかくれ線が重なる場所は、実線を優先します。</li><li>面が平らにつながる所には線を描きません。</li></ul>
-<h3>立体の回し方と向きの確認</h3><ul><li>立体の上でドラッグすると自由に回転します（キーボードの矢印キーでも回せます）。</li><li>右上の<b>向きキューブ</b>の面（正面・上・右・背面など）をクリックすると、その方向から見た向きにそろいます。「等角に戻す」で最初の斜めの向きに戻ります。</li><li>三面図の図名（平面図・正面図・右側面図）をクリックすると、立体がその図と同じ向きに回ります。</li><li>立体の下の台にある朱色の線と「正面」の文字が、立体の正面側です。</li><li>立体の下に「いま見ている方向」が表示されます。</li></ul>
+<h3>遊べる機器</h3><ul><li>パソコン・スマホ・タブレットのどれでも遊べます。画面の大きさに合わせて配置が変わります。</li><li>スマホ・タブレットでは、立体を<b>横になぞると回転</b>し、縦になぞると画面がスクロールします。上下左右の角度は、向きキューブの下の十字ボタン（▲▼◀▶）や、キューブの面のタップ（キューブを指でなぞってもOK）で変えられます。</li><li>立体当ての森では、立体に触れても回答にはなりません。回して確かめてから、立体の下の「A を選ぶ」〜「D を選ぶ」ボタンで答えます。</li><li>ブロックの塔でブロックを消すときは、「消す」ボタンに切り替えてからタップします。</li></ul>
+<h3>立体の回し方と向きの確認</h3><ul><li>立体の上でドラッグすると自由に回転します（キーボードの矢印キーでも回せます）。</li><li>右上の<b>向きキューブ</b>の面（正面・上・右・背面など）をクリックすると、その方向から見た向きにそろいます。</li><li>キューブの下の<b>十字ボタン</b>（▲▼◀▶）を押すと、その方向へ回り込んで見られます。左右は45°ずつ、上下は30°ずつ動きます。真ん中の「等角」で最初の斜めの向きに戻ります。</li><li>三面図の図名（平面図・正面図・右側面図）をクリックすると、立体がその図と同じ向きに回ります。</li><li>立体の下の台にある朱色の線と「正面」の文字が、立体の正面側です。</li><li>立体の下に「いま見ている方向」が表示されます。</li></ul>
 <h3>4つのダンジョン</h3><ul><li><b>立体当ての森（立体当て）</b>：三面図に合う立体を4つから選びます。立体をドラッグすると4つまとめて回ります。間違えると、選んだ立体の三面図が出て、どの図が違うかがわかります。</li>
 <li><b>ブロックの塔（組み立て）</b>：三面図と同じになるようにブロックを積みます。床や面をクリックで置き（ドラッグは回転）、「消す」に切り替えるか右クリックで消します。三面図がそろえばクリアです。問題と違う形でも三面図が同じなら正解（別解）になります。</li>
 <li><b>かくれ線の迷宮（図選び）</b>：立体を見て、矢印の方向から見た図を選びます。不正解の選択肢は「かくれ線の省略」「実線で描いてしまう」「別の形」です。</li>
@@ -298,7 +322,8 @@ function cubeSVG(v){const C=cam(v),S=27,P=p=>[S*C.sx(p),-S*C.up(p)];let g='';
   const q=[cr(-1,-1),cr(1,-1),cr(1,1),cr(-1,1)],tc=P(c);
   g+=`<g data-snap="${k}" class="vcf${f>0.97?' cur':''}"><title>${t}から見る</title><polygon points="${q.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>${f>0.28?`<text x="${tc[0].toFixed(1)}" y="${(tc[1]+4).toFixed(1)}" text-anchor="middle" style="font-size:${(8+5*f).toFixed(1)}px">${t}</text>`:''}</g>`}
  return `<svg viewBox="-36 -36 72 72" role="img" aria-label="向きキューブ。面をクリックするとその向きから見ます">${g}</svg>`}
-const cubeHTML=v=>`<div class="cv">${cubeSVG(v)}</div><button class="home" data-snap="home">等角に戻す</button>`;
+const cubeHTML=v=>`<div class="cv">${cubeSVG(v)}</div><div class="pad" role="group" aria-label="視点を動かすボタン"><i></i><button data-cam="up" aria-label="上側に回り込んで見る" title="上側に回り込んで見る">▲</button><i></i><button data-cam="left" aria-label="左側に回り込んで見る" title="左側に回り込んで見る">◀</button><button class="padc" data-snap="home" aria-label="等角に戻す" title="最初の斜めの向き（等角）に戻す">等角</button><button data-cam="right" aria-label="右側に回り込んで見る" title="右側に回り込んで見る">▶</button><i></i><button data-cam="down" aria-label="下側に回り込んで見る" title="下側に回り込んで見る">▼</button><i></i></div>`;
+const rotHint=`<div class="rot-hint" aria-hidden="true"><span class="m">↔ ドラッグで回す</span><span class="t">↔ 横になぞって回す</span></div>`;
 function dirLine(v){const near=(a,b)=>Math.abs(normA(a-b))<2.5;
  if(Math.abs(v.pitch)<2.5){if(near(v.yaw,0))return '<b>正面</b>から見ています（＝正面図の向き）';if(near(v.yaw,-90))return '<b>右</b>から見ています（＝右側面図の向き）'}
  if(v.pitch>87.5&&near(v.yaw,0))return '<b>真上</b>から見ています（＝平面図の向き）';
@@ -306,7 +331,7 @@ function dirLine(v){const near=(a,b)=>Math.abs(normA(a-b))<2.5;
  const p=v.pitch,vt=p>=75?'真上':p>=15?'斜め上':p>-15?'ほぼ水平':p>-75?'斜め下':'真下';
  if(Math.abs(p)>=75)return `<b>${vt}</b>から見ています（${h}側が画面の下）`;
  return `<b>${h}・${vt}</b>から見ています`}
-const viewerHTML=(m,svg,v)=>`<div class="viewer" tabindex="0" aria-label="立体ビュー。ドラッグか矢印キーで回転"><div class="vw-main" data-m="${m}">${svg}</div><div class="vcube">${cubeHTML(v)}</div></div><p class="dir">${dirLine(v)}</p><p class="hint">ドラッグで自由に回転。キューブの面をクリックすると、その方向から見た向きにそろいます。</p>`;
+const viewerHTML=(m,svg,v)=>`<div class="viewer" tabindex="0" aria-label="立体ビュー。ドラッグか矢印キーで回転"><div class="vw-main" data-m="${m}">${svg}</div>${rotHint}<div class="vcube">${cubeHTML(v)}</div></div><p class="dir">${dirLine(v)}</p><p class="hint"><span class="m">ドラッグで自由に回転。</span><span class="t">横になぞると回転、縦になぞると画面がスクロール。</span>十字ボタン（▲▼◀▶）を押すと、その方向へ回り込んで見られます。キューブの面を押すとその向きに、真ん中の「等角」で最初の向きに戻ります。</p>`;
 const titleBlock=n=>`<div class="title-block"><span>テルえもんクエスト外伝</span><span>No.${n}</span><span>第三角法</span><span>${'★'.repeat(L)}</span></div>`;
 const fbBox=(q,def)=>`<div class="fb ${q.fbc||''}" role="status">${q.fb||def}</div>`;
 const nextBtn=t=>`<div class="row"><button class="pri" id="next">▶ ${t||'次の問題へ'}</button><span class="kbd">Enterキーでも進めます</span></div>`;
@@ -326,16 +351,16 @@ function new1(){
 }
 function render1(){const q=Q1;
  main.innerHTML=`<section class="card sheet"><p class="cap"><span>この三面図に合う立体はどれ？</span><span>かくれ線（破線）もヒントです</span></p>${sheetSVG(q.t,{views:q.tv})}${titleBlock(q.no)}</section>
- <section class="card"><div class="vhead"><div class="vcube inl">${cubeHTML(q.view)}</div><div><p class="cap" style="margin:0"><span>立体を選ぶ</span></p><p class="dir">${dirLine(q.view)}</p><p class="hint">どれかの立体をドラッグすると、4つまとめて回ります。キューブの面や、三面図の図名をクリックするとその向きにそろいます。</p></div></div>
- <div class="ch-grid">${q.opts.map((o,i)=>`<div class="ch ${q.answered?(o.ok?'ok':(i===q.pick?'ng':'')):''}" data-ch="${i}" role="button" tabindex="0" aria-label="選択肢${AB[i]}"><span class="tag">${AB[i]}</span><div class="viewer card3d"><div class="vw-main" data-m="c${i}">${view3D(o.s,q.view)}</div></div></div>`).join('')}</div>
- ${fbBox(q,'▶ 三面図に合う立体をクリック（タップ）して答えよう。')}
+ <section class="card"><div class="vhead"><div class="vcube inl">${cubeHTML(q.view)}</div><div><p class="cap" style="margin:0"><span>立体を選ぶ</span></p><p class="dir">${dirLine(q.view)}</p><p class="hint"><span class="m">どれかの立体をドラッグすると、4つまとめて回ります。</span><span class="t">立体を横になぞると4つまとめて回ります（縦はスクロール）。</span>十字ボタン（▲▼◀▶）でも回せます。キューブの面や三面図の図名を押すと、その向きにそろいます。</p></div></div>
+ <div class="ch-grid">${q.opts.map((o,i)=>`<div class="ch ${q.answered?(o.ok?'ok':(i===q.pick?'ng':'')):''}"><span class="tag">${AB[i]}</span><div class="viewer card3d"><div class="vw-main" data-m="c${i}">${view3D(o.s,q.view)}</div>${i===0?rotHint:''}</div><button class="pickb" data-pick="${i}"${q.answered?' disabled':''}>${AB[i]} を選ぶ</button></div>`).join('')}</div>
+ ${fbBox(q,'▶ 立体を回して確かめ、「A を選ぶ」などのボタンで答えよう。')}
  ${q.answered?nextBtn()+(q.cmp||''):''}</section>`}
 function choose1(i){const q=Q1;if(q.answered)return;q.answered=true;q.pick=i;const o=q.opts[i];const ci=q.opts.findIndex(x=>x.ok);
  if(o.ok){q.fbc='ok';const n=award(10*L);q.fb=`<b class="good">せいかい！</b> ${gain(n)}<br>三面図の実線・破線と立体がぴったり対応しています。${takeUp()}`}
  else{miss();const st={},bad=[];['front','top','right'].forEach(k=>{st[k]=o.v[k].sig===q.tv[k].sig;if(!st[k])bad.push(VW[k].name)});
   q.fbc='ng';q.fb=`<b class="bad">ざんねん…</b> ${AB[i]} ではなかった。<br>この立体だと${bad.join('・')}が問題と合わない。正解は ${AB[ci]} だ。`;
   q.cmp=`<p class="cap" style="margin-top:14px"><span>${AB[i]} の立体の三面図（✗が問題と違う図）</span></p><div class="sheet cmp">${sheetSVG(o.s,{views:o.v,status:st,u:30,snap:false})}</div>`}
- render1()}
+ render1();showFb()}
 
 /* ---------- mode 2: ブロック組み立て ---------- */
 let Q2=null;
@@ -355,7 +380,7 @@ const ed2=()=>view3D(Q2.reveal?Q2.t:Q2.u,Q2.view,{floor:!Q2.reveal&&!Q2.done});
 function edit2(el,del){const b=Q2;if(b.done||b.reveal)return;
  if(del||b.tool==='del'){if(!el.dataset.o)return;const [x,y,z]=el.dataset.o.split(',').map(Number);setc(b.u,x,y,z,0)}
  else{if(!el.dataset.c)return;const [x,y,z]=el.dataset.c.split(',').map(Number);if(x<0||y<0||z<0||x>=b.u.X||y>=b.u.Y||z>=b.u.Z)return;setc(b.u,x,y,z,1)}
- render2()}
+ render2();if(b.done)showFb()}
 
 /* ---------- mode 3: かくれ線 図選び ---------- */
 let Q3=null;
@@ -384,7 +409,7 @@ function render3(){const q=Q3;
 function choose3(i){const q=Q3;if(q.answered)return;q.answered=true;q.pick=i;const o=q.opts[i];
  if(o.k==='ok'){q.fbc='ok';const n=award((q.hint?5:10)*L);q.fb=`<b class="good">せいかい！</b> ${gain(n)}<br>${K3.ok.replace('正解！ ','')} 左の朱色の破線が、その稜線だ。${takeUp()}`}
  else{miss();q.fbc='ng';q.fb=`<b class="bad">ざんねん…</b> ${K3[o.k]}<br>正解は ${AB[q.opts.findIndex(x=>x.k==='ok')]}。左の朱色の破線が、隠れている稜線だ。`}
- render3()}
+ render3();showFb()}
 
 /* ---------- mode 4: 実線？破線？ ---------- */
 let R4=null;
@@ -428,8 +453,9 @@ function render4(hit){const r=R4;
 function ans4(k){const r=R4,q=r.q;if(!q||q.answered)return;q.answered=true;q.pick=k;
  if(k===q.want){r.score++;r.ehp--;const n=award((q.hint?3:5)*L);q.fbc='ok';q.fb=`<b class="good">せいかい！</b> ${r.mon.name}に 1 のダメージ！ ${gain(n)}<br>${E4[q.want]}${takeUp()}`}
  else{miss();r.php--;q.fbc='ng';q.fb=`<b class="bad">ざんねん…</b> ${r.mon.name}のこうげき！ 1 のダメージをうけた。<br>${E4[q.want]}`}
- if(q.want!=='none')q.fb+='<br>左の立体の朱色の線が、その稜線だ。';render4(k===q.want)}
+ if(q.want!=='none')q.fb+='<br>左の立体の朱色の線が、その稜線だ。';render4(k===q.want);showFb()}
 
+function showFb(){if(innerWidth<760){const f=main.querySelector('.fb');if(f)requestAnimationFrame(()=>f.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}))}}
 /* ---------- 3D view plumbing ---------- */
 function curView(){return mode===1?Q1&&Q1.view:mode===2?Q2&&Q2.view:mode===3?Q3&&Q3.view:R4&&!R4.done&&R4.q&&R4.q.view}
 function redraw3D(){const v=curView();if(!v)return;
@@ -442,14 +468,18 @@ function animateTo(v,tg){const y0=v.yaw,p0=v.pitch,dy=normA(tg.yaw-y0),t0=perfor
  const step=now=>{const k=T?Math.min(1,(now-t0)/T):1,e=1-Math.pow(1-k,3);v.yaw=normA(y0+dy*e);v.pitch=p0+(tg.pitch-p0)*e;redraw3D();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 let drag=null,dragEnd=0,rafP=false;
 main.addEventListener('pointerdown',e=>{if(e.button!==0)return;const el=e.target.closest('.viewer,.cv');if(!el||e.target.closest('button'))return;const v=curView();if(!v)return;
- drag={x:e.clientX,y:e.clientY,moved:false,id:e.pointerId,y0:v.yaw,p0:v.pitch,el}});
+ drag={x:e.clientX,y:e.clientY,moved:false,id:e.pointerId,y0:v.yaw,p0:v.pitch,el,yawOnly:e.pointerType==='touch'&&el.classList.contains('viewer'),th:e.pointerType==='touch'?10:6}});
 window.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
- if(!drag.moved){if(Math.hypot(dx,dy)<6)return;drag.moved=true;try{drag.el.setPointerCapture(drag.id)}catch(_){}}
- const v=curView();if(!v)return;v.yaw=normA(drag.y0+dx*0.55);v.pitch=clamp(drag.p0+dy*0.5,-90,90);
+ if(!drag.moved){if(Math.hypot(dx,dy)<drag.th)return;drag.moved=true;markRotated();try{drag.el.setPointerCapture(drag.id)}catch(_){}}
+ const v=curView();if(!v)return;v.yaw=normA(drag.y0+dx*0.55);if(!drag.yawOnly)v.pitch=clamp(drag.p0+dy*0.5,-90,90);
  if(!rafP){rafP=true;requestAnimationFrame(()=>{rafP=false;redraw3D()})}});
 const endDrag=e=>{if(drag&&drag.moved)dragEnd=performance.now();drag=null};
 window.addEventListener('pointerup',endDrag);window.addEventListener('pointercancel',endDrag);
 document.addEventListener('click',e=>{if(performance.now()-dragEnd<250){e.stopPropagation();e.preventDefault()}},true);
+function markRotated(){document.body.classList.add('did-rotate')}
+let wiggled=false;
+function wiggle(){if(wiggled||RM)return;wiggled=true;const v=curView();if(!v)return;const y0=v.yaw,t0=performance.now()+350,T=1600;
+ const step=now=>{const k=Math.max(0,Math.min(1,(now-t0)/T));v.yaw=normA(y0+28*Math.sin(k*Math.PI*2)*(1-k*0.3));redraw3D();if(k<1)requestAnimationFrame(step);else{v.yaw=y0;redraw3D()}};requestAnimationFrame(step)}
 /* ---------- shell ---------- */
 const MODES={1:{start:new1},2:{start:new2},3:{start:new3},4:{start:new4}};
 function start(){$('#stagebox').style.display=mode>=3?'flex':'none';
@@ -462,13 +492,17 @@ document.addEventListener('click',e=>{const t=e.target;
  const md=t.closest('[data-mode]');if(md){mode=+md.dataset.mode;return start()}
  const lv=t.closest('[data-lv]');if(lv){L=+lv.dataset.lv;return start()}
  const sg=t.closest('[data-st]');if(sg){stage=sg.dataset.st;return start()}
- if(t.closest('#startBtn')){$('#ts').classList.remove('open');return}
+ if(t.closest('#startBtn')){$('#ts').classList.remove('open');wiggle();return}
  if(t.closest('#help')||t.closest('#tsHelp')){$('#ov').classList.add('open');$('#close').focus();return}
  if(t.closest('#close')||t.id==='ov'){$('#ov').classList.remove('open');return}
  if(!main.contains(t))return;
  if(t.closest('#next')){return mode===4?(R4.done?new4():next4()):MODES[mode].start()}
- const sn=t.closest('[data-snap]');if(sn){const v=curView();if(v)animateTo(v,SNAP[sn.dataset.snap]);return}
- if(mode===1){const c=t.closest('[data-ch]');if(c)return choose1(+c.dataset.ch)}
+ const sn=t.closest('[data-snap]');if(sn){const v=curView();if(v){markRotated();animateTo(v,SNAP[sn.dataset.snap])}return}
+ const cm=t.closest('[data-cam]');if(cm){const v=curView();if(v){markRotated();const k=cm.dataset.cam;let y=v.yaw,p=v.pitch;
+  if(k==='right')y=(Math.round(v.yaw/45)-1)*45;if(k==='left')y=(Math.round(v.yaw/45)+1)*45;
+  if(k==='up')p=clamp(Math.round((v.pitch+30)/15)*15,-90,90);if(k==='down')p=clamp(Math.round((v.pitch-30)/15)*15,-90,90);
+  animateTo(v,{yaw:normA(y),pitch:p})}return}
+ if(mode===1){const c=t.closest('[data-pick]');if(c)return choose1(+c.dataset.pick)}
  if(mode===2){const tl=t.closest('[data-tool]');if(tl){Q2.tool=tl.dataset.tool;return render2()}
   const b=t.closest('[data-b]');if(b){const k=b.dataset.b;if(k==='clear'&&!Q2.done&&!Q2.reveal)Q2.u.c.fill(0);if(k==='reveal'&&!Q2.done){Q2.reveal=true;miss()}return render2()}
   if(t.closest('[data-m="ed"] polygon'))return edit2(t,false)}
@@ -483,7 +517,7 @@ document.addEventListener('input',e=>{if(e.target.id!=='al')return;const q=mode=
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){$('#ov').classList.remove('open');return}
  if($('#ov').classList.contains('open'))return;
- if($('#ts').classList.contains('open')){if(e.key==='Enter'){e.preventDefault();$('#ts').classList.remove('open')}return}
+ if($('#ts').classList.contains('open')){if(e.key==='Enter'){e.preventDefault();$('#ts').classList.remove('open');wiggle()}return}
  const tag=(e.target.tagName||'').toLowerCase();
  if(e.key==='Enter'&&$('#next')&&!(e.target.closest&&e.target.closest('#main button'))){e.preventDefault();$('#next').click();return}
  if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-ch]')){e.preventDefault();e.target.click();return}
